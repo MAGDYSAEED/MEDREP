@@ -1,6 +1,5 @@
-const V='medrep-v6';
-const CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
-const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',CDN];
+const V='medrep-v10';
+const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));
 });
