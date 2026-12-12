@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070e">
+<title>MedRep Pro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#05070e;color:#eef3ff;font-family:"Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;overflow:hidden}
+#bg{position:fixed;inset:0;background:radial-gradient(62% 40% at 78% 8%,rgba(201,255,94,.14),transparent 72%),radial-gradient(56% 38% at 14% 26%,rgba(74,214,255,.13),transparent 72%),radial-gradient(80% 46% at 50% 104%,rgba(126,86,255,.20),transparent 76%),#05070e}
+#views{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px calc(126px + env(safe-area-inset-bottom))}
+#tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:3px;padding:6px;border-radius:18px;background:rgba(16,22,40,.92);border:1px solid rgba(150,180,255,.18);box-shadow:0 18px 40px -18px #000;z-index:30}
+#tabs button{flex:1;border:0;background:none;color:#8b9bbe;font:inherit;font-size:10.5px;padding:7px 0;border-radius:12px}
+#tabs button.on{background:#c9ff5e;color:#0a0d14;font-weight:700}
+h1{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.sub{font-size:10.5px;color:#8494b8}
+.card{border-radius:18px;padding:12px 14px;background:linear-gradient(150deg,rgba(26,34,60,.94),rgba(13,18,34,.94));border:1px solid rgba(150,180,255,.16);box-shadow:0 18px 34px -22px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.glass{background:linear-gradient(160deg,rgba(30,40,70,.72),rgba(10,15,28,.86));border:1px solid rgba(150,180,255,.2)}
+.big{font-size:44px;font-weight:800;letter-spacing:-1.6px;line-height:1;background:linear-gradient(96deg,#f2ffd0,#c9ff5e 42%,#4ad6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bar{height:5px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#c9ff5e,#4ad6ff)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:rgba(30,40,68,.55);border:1px solid rgba(150,180,255,.12);margin-bottom:8px}
+.row .nm{font-size:13.5px;font-weight:700}
+.row .mt{font-size:10px;color:#8494b8;margin-top:2px}
+.row .vv{font-size:15px;font-weight:800;color:#eaffb8}
+.grid3{display:flex;gap:8px;margin:10px 0}
+.grid3>div{flex:1;border-radius:15px;padding:10px;background:rgba(30,40,68,.6);border:1px solid rgba(150,180,255,.13)}
+.grid3 b{display:block;font-size:17px;font-weight:800;color:#eaffb8}
+.grid3 span{font-size:9px;color:#7f8fb4}
+.cta{width:100%;height:48px;border:0;border-radius:15px;font:inherit;font-size:13.5px;font-weight:800;color:#0a0d14;background:linear-gradient(96deg,#c9ff5e,#8ef27a);margin-top:6px}
+.gh{background:rgba(30,40,68,.8);color:#cfd9f2;border:1px solid rgba(150,180,255,.2)}
+input,select,textarea{width:100%;font:inherit;font-size:13px;color:#eef3ff;background:rgba(20,27,48,.9);border:1px solid rgba(150,180,255,.2);border-radius:13px;padding:10px 12px;margin-bottom:7px}
+input::placeholder{color:#5f6d90}
+label{font-size:10px;color:#8494b8;display:block;margin:2px 0 4px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.pill{font-size:9.5px;padding:4px 9px;border-radius:20px;background:rgba(201,255,94,.1);color:#c9ff5e;border:1px solid rgba(201,255,94,.28)}
+.pill.g{background:rgba(74,214,255,.1);color:#7fe4ff;border-color:rgba(74,214,255,.3)}
+#hero{position:relative;height:262px;margin:2px -14px 0}
+#hero canvas{width:100%;height:100%;display:block;touch-action:none}
+#kpi{position:absolute;inset:8px 14px auto auto;text-align:left;pointer-events:none;z-index:2}
+.sheet{position:relative;margin-top:-26px;border-radius:24px 24px 0 0;padding:12px 0 0}
+.sh{display:flex;justify-content:space-between;font-size:11px;color:#8fa0c6;margin-bottom:8px}
+.sh b{color:#d5dffa;font-size:12.5px}
+#rsheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:76vh;overflow-y:auto;transform:translateY(103%);transition:transform .44s cubic-bezier(.2,.9,.2,1);border-radius:26px 26px 0 0;padding:14px 14px 20px;background:linear-gradient(180deg,rgba(22,30,52,.98),rgba(8,12,22,.99));border:1px solid rgba(150,180,255,.2);border-bottom:0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);z-index:40;will-change:transform}
+#rsheet.on{transform:translateY(0)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:#c9ff5e;color:#0a0d14;font-size:12px;font-weight:700;padding:9px 16px;border-radius:20px;transition:.25s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#upd{position:fixed;left:12px;right:12px;top:10px;z-index:50;display:none;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#c9ff5e;color:#0a0d14;font-size:11.5px;font-weight:700}
+#upd.on{display:flex}
+#upd button{border:0;background:#0a0d14;color:#c9ff5e;font:inherit;font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px}
+.filters{display:flex;gap:6px;margin-bottom:8px}
+.filters select{margin:0;font-size:11.5px;padding:8px 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chips button{flex:0 0 auto;font:inherit;font-size:11px;padding:7px 12px;border-radius:20px;border:1px solid rgba(150,180,255,.2);background:rgba(30,40,68,.6);color:#b9c6e2}
+.chips button.on{background:#c9ff5e;color:#0a0d14;border-color:#c9ff5e;font-weight:700}
+.empty{text-align:center;color:#6d7b9e;font-size:12px;padding:26px 10px}
+.note{font-size:10px;color:#6d7b9e;line-height:1.6}
+.fabwrap{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:35;pointer-events:none}
+.fabwrap .cta{pointer-events:auto;box-shadow:0 16px 34px -12px rgba(180,240,90,.5)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="upd"><span>نسخة جديدة جاهزة</span><button id="updBtn">تحديث</button></div>
+<div id="views"></div>
+<nav id="tabs">
+<button data-v="home" class="on">الرئيسية</button>
+<button data-v="doctors">الأطباء</button>
+<button data-v="sales">مبيعات</button>
+<button data-v="budget">مصروفات</button>
+<button data-v="more">المزيد</button>
+</nav>
+<div id="rsheet"></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const KEY='medrep3d';
+const blank=()=>({v:1,docs:[],areas:[],specs:[],sales:{target:0,commission:1,activities:[]},budget:{cur:null,hist:[],reserve:0},settings:{safe:10}});
+let S=blank();
+try{const raw=localStorage.getItem(KEY); if(raw)S=Object.assign(blank(),JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const fmt=n=>{const x=Number(n||0);return x.toLocaleString('en-US',{maximumFractionDigits:1});};
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const now=()=>new Date();
+const dstr=t=>{const d=new Date(t);return d.getDate()+' '+MON[d.getMonth()];};
+const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'النهاردة':d===1?'امبارح':'من '+d+' يوم';};
+const qKey=d=>{const x=d||now();return x.getFullYear()+'-Q'+(Math.floor(x.getMonth()/3)+1);};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600);};
+const todayIdx=()=>now().getDay();
+const docVisits=d=>Array.isArray(d.visits)?d.visits:[];
+const lastVisit=d=>{const v=docVisits(d);return v.length?Math.max(...v.map(x=>x.t||0)):(d.metAt||0);};
+const todayDocs=()=>S.docs.filter(d=>Array.isArray(d.days)&&d.days.includes(todayIdx()));
+const salesTotal=()=>{const q=qKey();return (S.sales.activities||[]).filter(a=>a.type==='صفقة'&&(a.status||'')!=='متوقف'&&qKey(new Date(a.date||a.created||Date.now()))===q).reduce((s,a)=>s+Number(a.amount||0),0);};
+const deals=()=>(S.sales.activities||[]).filter(a=>a.type==='صفقة');
+const cur=S=>S.budget&&S.budget.cur;
+function normB(){
+  const b=S.budget||{}; const c=b.cur;
+  if(c){
+    c.ex=c.ex||c.exp||[]; c.ic=c.ic||(Array.isArray(c.inc)?c.inc:[]);
+    if(c.spent==null)c.spent=c.ex.reduce((s,e)=>s+Number(e.amt||0),0);
+    if(typeof c.inc!=='number')c.inc=c.ic.reduce((s,e)=>s+Number(e.amt||0),0);
+    if(c.left==null)c.left=Number(c.start||0)+Number(c.inc||0)-Number(c.spent||0);
+  }
+  (b.hist||[]).forEach(h=>{ h.ex=h.ex||h.exp||[]; h.ic=h.ic||(Array.isArray(h.inc)?h.inc:[]);
+    if(h.spent==null)h.spent=h.ex.reduce((s,e)=>s+Number(e.amt||0),0);
+    if(typeof h.inc!=='number')h.inc=h.ic.reduce((s,e)=>s+Number(e.amt||0),0);
+  });
+}
+
+/* ---------- router ---------- */
+let view='home', arg=null;
+function go(v,a){view=v;arg=a;render();}
+function render(){
+  normB();
+  if(view!=='home'&&sheetId)closeSheet();
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='rec'?'doctors':view)));
+  disposeHero();
+  const host=$('#views');
+  host.scrollTop=0;
+  host.innerHTML=({home:vHome,doctors:vDoctors,rec:vRec,sales:vSales,budget:vBudget,more:vMore}[view]||vHome)();
+  if(view==='home')mountHero();
+}
+
+/* ---------- home ---------- */
+function vHome(){
+  const q=salesTotal(), tgt=Number(S.sales.target||0), pct=tgt?Math.min(100,q/tgt*100):0;
+  const td=todayDocs().slice(0,4);
+  return `<div class="hd"><div><div class="sub">صباح الخير يا ماجدي</div><h1>${DAYS[todayIdx()]} ${now().getDate()} ${MON[now().getMonth()]}</h1></div><div class="pill">${qKey()}</div></div>
+  <div id="hero"><div id="kpi"><div class="sub">مبيعات الربع</div><div class="big">${fmt(q)}</div><div class="sub">هدف ${fmt(tgt)} · ${pct.toFixed(1)}%</div><div class="bar" style="width:132px"><i style="width:${Math.max(pct,1.2)}%"></i></div></div></div>
+  <div class="sheet">
+    <div class="sh"><b>عندهم عيادة النهاردة</b><span>${todayDocs().length} طبيب · بتبين ${td.length}</span></div>
+    ${td.length?td.map(d=>`<div class="row" data-act="doc" data-id="${d.id}"><div><div class="nm">${d.name||'—'}</div><div class="mt">${d.spec||''} · ${d.area||''} · ${d.from||''}—${d.to||''}</div></div><div class="vv">${docVisits(d).length}</div></div>`).join(''):'<div class="empty">مفيش زيارات متسجلة النهاردة</div>'}
+    ${todayDocs().length>td.length?`<button class="cta gh" data-act="goToday" style="margin:2px 0 8px">شوف الـ${todayDocs().length} طبيب</button>`:''}
+    <div class="grid3"><div><b>${S.docs.length}</b><span>طبيب</span></div><div><b>${S.docs.reduce((s,d)=>s+docVisits(d).length,0)}</b><span>زيارة</span></div><div><b>${S.areas.length}</b><span>منطقة</span></div></div>
+  </div>
+  <div class="fabwrap"><button class="cta" data-act="go" data-v="doctors">+ سجل زيارة</button></div>`;
+}
+let HERO=null;
+function mountHero(){
+  const el=$('#hero'); if(!el||typeof THREE==='undefined')return;
+  const canvas=document.createElement('canvas'); el.appendChild(canvas);
+  const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2)); r.setClearAlpha(0); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.06;
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,.1,100); cam.position.set(0,.15,9.4);
+  const hero=new THREE.Group(); sc.add(hero);
+  const g=new THREE.Group(); g.rotation.set(.38,0,.13); g.scale.setScalar(.98); hero.add(g);
+  const planet=new THREE.Mesh(new THREE.IcosahedronGeometry(.92,2),new THREE.MeshStandardMaterial({color:0x2a3a63,metalness:.82,roughness:.3,flatShading:true,emissive:0x122040,emissiveIntensity:1.1}));
+  g.add(planet);
+  const ringMat=new THREE.MeshStandardMaterial({color:0x0b1220,metalness:.6,roughness:.35,emissive:0xc9ff5e,emissiveIntensity:.95});
+  const rA=new THREE.Mesh(new THREE.TorusGeometry(1.58,.01,8,170),ringMat); rA.rotation.x=Math.PI/2; g.add(rA);
+  const rB=new THREE.Mesh(new THREE.TorusGeometry(1.86,.009,8,170),new THREE.MeshStandardMaterial({color:0x0b1220,metalness:.5,roughness:.4,emissive:0x4ad6ff,emissiveIntensity:.85})); rB.rotation.x=Math.PI/2; g.add(rB);
+  const disc=new THREE.Mesh(new THREE.RingGeometry(1.3,1.92,110,1),new THREE.MeshBasicMaterial({color:0x9fe6ff,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false})); disc.rotation.x=-Math.PI/2; g.add(disc);
+  const PAL=[0xc9ff5e,0x4ad6ff,0x7e56ff,0xff7ab8,0x8ef27a,0xffc94a,0x5ee0ff,0xb07bff,0x9dffcf];
+  const N=Math.min(417,Math.max(60,S.docs.length||417));
+  const belt=new THREE.InstancedMesh(new THREE.SphereGeometry(.023,8,8),new THREE.MeshStandardMaterial({metalness:.2,roughness:.5,emissiveIntensity:1.05,transparent:true,opacity:.92}),N);
+  const dm=new THREE.Object3D(), cl=new THREE.Color();
+  for(let i=0;i<N;i++){const a=i*2.399963,rr=1.5+((i*37)%27)*.02,y=((i*17)%100/100-.5)*.26;
+    dm.position.set(Math.cos(a)*rr,y,Math.sin(a)*rr); dm.scale.setScalar(.8+((i*53)%7)*.07); dm.updateMatrix(); belt.setMatrixAt(i,dm.matrix); cl.setHex(PAL[(i*7)%9]); belt.setColorAt(i,cl);}
+  belt.instanceMatrix.needsUpdate=true; if(belt.instanceColor)belt.instanceColor.needsUpdate=true; g.add(belt);
+  sc.add(new THREE.AmbientLight(0x33456e,2.4));
+  const k=new THREE.DirectionalLight(0xffffff,2.8); k.position.set(4,6,6); sc.add(k);
+  const f=new THREE.DirectionalLight(0x9fc4ff,1.1); f.position.set(-2,1,8); sc.add(f);
+  const pl=new THREE.PointLight(0xc9ff5e,95,18,2); pl.position.set(-3.4,1.8,2.8); sc.add(pl);
+  const pc=new THREE.PointLight(0x4ad6ff,75,18,2); pc.position.set(3.2,-2.2,2,2); sc.add(pc);
+  const pv=new THREE.PointLight(0x7e56ff,45,18,2); pv.position.set(0,3.6,-3.2); sc.add(pv);
+  const fit=()=>{const w=el.clientWidth||390,h=el.clientHeight||322; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();};
+  fit(); addEventListener('resize',fit);
+  let rot=0,v=0,drag=false,lx=0,tilt=0,tt=0,raf=0;
+  const draw=()=>{hero.rotation.y=rot; hero.rotation.x=tilt; hero.position.y=.05+Math.sin(performance.now()*.0016)*.045; r.render(sc,cam);};
+  const loop=()=>{if(!drag){rot+=v; v*=.955; rot+=.00035;} tilt+=(tt-tilt)*.12; draw(); raf=requestAnimationFrame(loop);};
+  const dn=e=>{drag=true; lx=e.clientX; v=0;};
+  const mv=e=>{if(!drag)return; const dx=e.clientX-lx; lx=e.clientX; rot+=dx*.011; v=dx*.0042; tt=-.1*Math.min(1,Math.abs(dx)/40);};
+  const up=()=>{drag=false; tt=0;};
+  canvas.addEventListener('pointerdown',dn); addEventListener('pointermove',mv); addEventListener('pointerup',up);
+  window.__frame=(t,ry)=>{ if(typeof ry==='number')rot=ry; hero.rotation.y=rot; hero.rotation.x=tilt; hero.position.y=.05+Math.sin(t*.0016)*.045; r.render(sc,cam); };
+  window.__pause=()=>{ if(raf){cancelAnimationFrame(raf); raf=0;} };
+  raf=requestAnimationFrame(loop);
+  HERO={stop(){cancelAnimationFrame(raf); removeEventListener('resize',fit); removeEventListener('pointermove',mv); removeEventListener('pointerup',up);
+    [planet,rA,rB,disc,belt].forEach(o=>o.geometry.dispose()); ringMat.dispose(); r.dispose(); canvas.remove();}};
+}
+function disposeHero(){ if(HERO){HERO.stop(); HERO=null;} }
+
+/* ---------- doctors ---------- */
+let fArea='',fSpec='',fq='',fToday=false,cap=80;
+function vDoctors(){
+  const q=fq.trim();
+  const list=S.docs.filter(d=>(!fToday||(Array.isArray(d.days)&&d.days.includes(todayIdx())))&&(!fArea||d.area===fArea)&&(!fSpec||d.spec===fSpec)&&(!q||(d.name||'').includes(q)||(d.place||'').includes(q)));
+  const shown=list.slice(0,cap);
+  return `<div class="hd"><div><h1>الأطباء</h1><div class="sub">${list.length} من ${S.docs.length}</div></div><div class="pill g">${todayDocs().length} عليهم دور النهاردة</div></div>
+  <div class="chips"><button class="${fToday?'on':''}" data-act="today">عندهم عيادة النهاردة (${todayDocs().length})</button><button class="${fToday?'':'on'}" data-act="all">كل الأطباء (${S.docs.length})</button></div>
+  <input id="q" placeholder="ابحث بالاسم أو المكان" value="${q.replace(/"/g,'&quot;')}">
+  <div class="filters"><select id="fa"><option value="">كل المناطق</option>${S.areas.map(a=>`<option ${a===fArea?'selected':''}>${a}</option>`).join('')}</select>
+  <select id="fs"><option value="">كل التخصصات</option>${S.specs.map(a=>`<option ${a===fSpec?'selected':''}>${a}</option>`).join('')}</select></div>
+  ${shown.map(d=>`<div class="row" data-act="doc" data-id="${d.id}"><div><div class="nm">${d.name||'—'}</div><div class="mt">${d.spec||''} · ${d.area||''}</div></div><div class="vv">${docVisits(d).length}</div></div>`).join('')}
+  ${list.length>shown.length?`<button class="cta gh" data-act="more" style="margin-top:4px">شوف ${Math.min(80,list.length-shown.length)} كمان (${list.length-shown.length} متبقي)</button>`:''}
+  ${list.length?'':'<div class="empty">مفيش نتايج</div>'}`;
+}
+
+/* ---------- record ---------- */
+function recBody(d){
+  const vs=docVisits(d).slice().sort((a,b)=>(b.t||0)-(a.t||0));
+  const month=vs.filter(x=>new Date(x.t).getMonth()===now().getMonth()).length;
+  return `<div class="grid3"><div><b>${vs.length}</b><span>زيارات</span></div><div><b>${vs.length?ago(vs[0].t):'—'}</b><span>آخر زيارة</span></div><div><b>${month}</b><span>الشهر ده</span></div></div>
+  <div class="card glass" style="display:flex;justify-content:space-between;font-size:12px"><span>المواعيد</span><b style="color:#eaffb8">${d.from||'—'} — ${d.to||'—'} · ${(d.days||[]).map(x=>DAYS[x]).join(' ')}</b></div>
+  ${d.desc?`<div class="note" style="margin:8px 2px">${d.desc}</div>`:''}
+  <div style="display:flex;gap:8px;margin:10px 0">
+    <button class="cta gh" data-act="call" data-tel="${d.phone||''}" style="flex:1">☎ اتصال</button>
+    <button class="cta gh" data-act="map" data-q="${encodeURIComponent((d.place||'')+' '+(d.area||''))}" style="flex:1">◎ خريطة</button>
+  </div>
+  <div class="card"><label>ملاحظة الزيارة</label><input id="vn" placeholder="عينة، متابعة، طلب…">
+  <button class="cta" data-act="addvisit" data-id="${d.id}">سجل زيارة</button></div>
+  <div class="sh" style="margin-top:14px"><b>سجل الزيارات</b><span>${vs.length}</span></div>
+  ${vs.slice(0,12).map(v=>`<div class="row"><div><div class="nm">${v.n||'زيارة'}</div><div class="mt">${dstr(v.t)}</div></div><div class="vv" style="font-size:11px;color:#8494b8">${ago(v.t)}</div></div>`).join('')||'<div class="empty">مفيش زيارات لسه</div>'}`;
+}
+let sheetId=null;
+function openSheet(id){
+  const d=S.docs.find(x=>String(x.id)===String(id)); const el=document.getElementById('rsheet'); if(!d||!el)return;
+  sheetId=id;
+  el.innerHTML=`<div class="hd"><div><h1>${d.name||'—'}</h1><div class="sub">${d.spec||''} · ${d.area||''}${d.place?' · '+d.place:''}</div></div><button class="pill" data-act="closeSheet" style="font-size:15px;padding:6px 12px">✕</button></div>`+recBody(d);
+  el.scrollTop=0; el.classList.add('on');
+}
+function closeSheet(){ const el=document.getElementById('rsheet'); if(el)el.classList.remove('on'); sheetId=null; }
+function vRec(){
+  const d=S.docs.find(x=>String(x.id)===String(arg));
+  if(!d)return '<div class="empty">الطبيب مش موجود</div>';
+  return `<div class="hd"><div style="display:flex;gap:9px;align-items:center"><button class="pill" data-act="go" data-v="doctors" style="font-size:15px;padding:6px 12px">‹</button><div><h1>${d.name||'—'}</h1><div class="sub">${d.spec||''} · ${d.area||''}${d.place?' · '+d.place:''}</div></div></div></div>`+recBody(d);
+}
+
+/* ---------- sales ---------- */
+function vSales(){
+  const q=salesTotal(), tgt=Number(S.sales.target||0), pct=tgt?Math.min(100,q/tgt*100):0;
+  const dl=deals().slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  return `<div class="hd"><div><h1>المبيعات</h1><div class="sub">${qKey()} · عمولة ${S.sales.commission||0}%</div></div><div class="pill">${dl.length} صفقة</div></div>
+  <div class="card glass"><div class="sub">إجمالي الربع</div><div class="big">${fmt(q)}</div><div class="sub">من هدف ${fmt(tgt)} · ${pct.toFixed(1)}%</div><div class="bar"><i style="width:${Math.max(pct,1.2)}%"></i></div></div>
+  <div class="grid3"><div><b>${fmt(tgt-q>0?tgt-q:0)}</b><span>باقي للهدف</span></div><div><b>${fmt(q*(S.sales.commission||0)/100)}</b><span>العمولة</span></div><div><b>${dl.length}</b><span>صفقات</span></div></div>
+  <div class="card"><label>صفقة جديدة</label><input id="dc" placeholder="العميل"><input id="dp" placeholder="المنتج"><input id="da" placeholder="المبلغ" inputmode="decimal">
+  <button class="cta" data-act="adddeal">أضف صفقة</button></div>
+  <div class="sh" style="margin-top:12px"><b>الصفقات</b><span>${dl.length}</span></div>
+  ${dl.slice(0,20).map(a=>`<div class="row"><div><div class="nm">${a.client||'—'}</div><div class="mt">${a.product||''} · ${a.date||''} · ${a.status||''}</div></div><div class="vv">${fmt(a.amount)}</div></div>`).join('')||'<div class="empty">مفيش صفقات</div>'}`;
+}
+
+/* ---------- budget ---------- */
+function vBudget(){
+  const c=cur(S)||{}, hist=(S.budget.hist||[]);
+  const ex=(c.ex||[]).slice().reverse(), inc=(c.ic||[]);
+  return `<div class="hd"><div><h1>المصروفات</h1><div class="sub">${c.key||MON[now().getMonth()]+' '+now().getFullYear()}</div></div><div class="pill g">احتياطي ${fmt(S.budget.reserve)}</div></div>
+  <div class="card glass"><div class="sub">المتبقي من الشهر</div><div class="big">${fmt(c.left)}</div><div class="sub">بدأت ${fmt(c.start)} · صرفت ${fmt(c.spent)} · دخل ${fmt(c.inc)}</div><div class="bar"><i style="width:${c.start?Math.min(100,(c.spent||0)/c.start*100):0}%"></i></div></div>
+  <div class="grid3"><div><b>${fmt(c.spent)}</b><span>مصروف</span></div><div><b>${fmt(c.inc)}</b><span>دخل</span></div><div><b>${fmt(S.settings.safe)}</b><span>يومي آمن</span></div></div>
+  <div class="card"><label>مصروف جديد</label><input id="ea" placeholder="المبلغ" inputmode="decimal"><input id="en" placeholder="الوصف (مواصلات، قهوة…)">
+  <button class="cta" data-act="addexp">سجل مصروف</button></div>
+  <div class="sh" style="margin-top:12px"><b>آخر المصروفات</b><span>${(c.ex||[]).length}</span></div>
+  ${ex.slice(0,14).map(e=>`<div class="row"><div><div class="nm">${e.note||e.cat||'—'}</div><div class="mt">${e.date||''} · ${e.cat||''}</div></div><div class="vv">${fmt(e.amt)}</div></div>`).join('')||'<div class="empty">مفيش مصروفات</div>'}
+  <div class="sh" style="margin-top:14px"><b>شهور مقفولة</b><span>${hist.length}</span></div>
+  ${hist.slice().reverse().map(h=>`<div class="row"><div><div class="nm">${h.key}</div><div class="mt">دخل ${fmt(h.inc)} · بداية ${fmt(h.start)}</div></div><div class="vv">${fmt(h.spent)}</div></div>`).join('')||'<div class="empty">مفيش شهور مقفولة</div>'}`;
+}
+
+/* ---------- more ---------- */
+function vMore(){
+  const byArea={},bySpec={};
+  S.docs.forEach(d=>{byArea[d.area||'—']=(byArea[d.area||'—']||0)+1;bySpec[d.spec||'—']=(bySpec[d.spec||'—']||0)+1;});
+  return `<div class="hd"><div><h1>المزيد</h1><div class="sub">MedRep Pro · نسخة 3</div></div></div>
+  <div class="card"><label>البيانات</label>
+    <div style="display:flex;gap:8px"><button class="cta" data-act="import" style="flex:1">استيراد JSON</button><button class="cta gh" data-act="export" style="flex:1">تصدير</button></div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <div class="note" style="margin-top:8px">${S.docs.length} طبيب · ${S.docs.reduce((s,d)=>s+docVisits(d).length,0)} زيارة · ${deals().length} صفقة · ${(S.budget.hist||[]).length} شهر مقفول</div>
+  </div>
+  <div class="card" style="margin-top:10px"><label>المناطق (${Object.keys(byArea).length})</label>
+    ${Object.entries(byArea).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(150,180,255,.08)"><span>${k}</span><b style="color:#c9ff5e">${v}</b></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:10px"><label>التخصصات (${Object.keys(bySpec).length})</label>
+    ${Object.entries(bySpec).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(150,180,255,.08)"><span>${k}</span><b style="color:#7fe4ff">${v}</b></div>`).join('')}
+  </div>
+  <div class="card" style="margin-top:10px"><label>التطبيق</label>
+    <div class="note">النسخة الحالية 3 · التخزين محلي على الجهاز · يشتغل بدون نت بعد أول فتح</div>
+    <button class="cta gh" data-act="checkupd" style="margin-top:8px">تحقق من تحديث</button>
+  </div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  const a=b.dataset.act;
+  if(a==='go'){go(b.dataset.v);return;}
+  if(a==='more'){cap+=80;render();return;}
+  if(a==='today'){fToday=true;cap=80;go('doctors');return;}
+  if(a==='all'){fToday=false;cap=80;go('doctors');return;}
+  if(a==='goToday'){fToday=true;go('doctors');return;}
+  if(a==='doc'){ if(view==='home')openSheet(b.dataset.id); else go('rec',b.dataset.id); return;}
+  if(a==='closeSheet'){closeSheet();return;}
+  if(a==='call'){const t=b.dataset.tel; if(t)location.href='tel:'+t; else toast('مفيش رقم مسجل'); return;}
+  if(a==='map'){location.href='https://maps.google.com/?q='+b.dataset.q; return;}
+  if(a==='addvisit'){
+    const d=S.docs.find(x=>String(x.id)===String(b.dataset.id)); if(!d)return;
+    const n=($('#vn')||{}).value||'';
+    d.visits=docVisits(d).concat([{t:Date.now(),n:n.trim()}]); d.metAt=Date.now(); save(); toast('تم تسجيل الزيارة'); if(sheetId)openSheet(sheetId); else render(); return;
+  }
+  if(a==='adddeal'){
+    const c=($('#dc')||{}).value||'', p=($('#dp')||{}).value||'', amt=Number(($('#da')||{}).value||0);
+    if(!amt){toast('اكتب المبلغ');return;}
+    S.sales.activities=S.sales.activities||[];
+    S.sales.activities.push({id:'d'+Date.now(),type:'صفقة',created:Date.now(),date:now().toISOString().slice(0,10),client:c,product:p,amount:amt,status:'تم البيع'});
+    save(); toast('تمت إضافة الصفقة'); render(); return;
+  }
+  if(a==='addexp'){
+    const amt=Number(($('#ea')||{}).value||0), n=($('#en')||{}).value||'';
+    if(!amt){toast('اكتب المبلغ');return;}
+    S.budget.cur=S.budget.cur||{key:qKey(),start:0,goal:0,inc:0,spent:0,left:0,ex:[],ic:[]};
+    S.budget.cur.ex=(S.budget.cur.ex||[]).concat([{amt,date:now().toISOString().slice(0,10),cat:'أخرى',src:'m',note:n}]);
+    S.budget.cur.spent=Number(S.budget.cur.spent||0)+amt; S.budget.cur.left=Number(S.budget.cur.left||0)-amt;
+    save(); toast('تم تسجيل المصروف'); render(); return;
+  }
+  if(a==='import'){const f=$('#file'); if(f)f.click(); return;}
+  if(a==='export'){
+    const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+    const url=URL.createObjectURL(blob); const a2=document.createElement('a');
+    a2.href=url; a2.download='medrep-backup-'+now().toISOString().slice(0,10)+'.json'; a2.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000); toast('تم التصدير'); return;
+  }
+  if(a==='checkupd'){ if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>{ if(r)r.update(); }); toast('بتم التحقق'); return; }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){fq=e.target.value; cap=80; const h=$('#views'); const sc=h.scrollTop; render(); h.scrollTop=sc; const q=$('#q'); if(q){q.focus(); q.setSelectionRange(q.value.length,q.value.length);} }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='fa'){fArea=e.target.value; cap=80; render();}
+  if(e.target.id==='fs'){fSpec=e.target.value; cap=80; render();}
+  if(e.target.id==='file'){
+    const f=e.target.files[0]; if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{ try{ ingest(JSON.parse(rd.result)); toast('تم استيراد البيانات'); render(); }catch(err){ toast('الملف مش صالح'); } };
+    rd.readAsText(f);
+  }
+});
+function ingest(o){
+  if(!o||typeof o!=='object')return;
+  if(Array.isArray(o.docs)){S.docs=o.docs; if(o.areas)S.areas=o.areas; if(o.specs)S.specs=o.specs;}
+  if(Array.isArray(o.doctors)){S.docs=o.doctors; if(o.areas)S.areas=o.areas; if(o.specs)S.specs=o.specs;}
+  if(o.sales){S.sales=Object.assign(S.sales||{},o.sales);}
+  if(o.budget){S.budget=Object.assign(S.budget||{},o.budget);}
+  if(typeof o.reserve==='number'||Array.isArray(o.hist)||o.cur){S.budget=Object.assign(S.budget||{},o);}
+  if(!S.areas.length)S.areas=[...new Set(S.docs.map(d=>d.area).filter(Boolean))];
+  if(!S.specs.length)S.specs=[...new Set(S.docs.map(d=>d.spec).filter(Boolean))];
+  normB(); save();
+}
+window.__load=o=>{ingest(o);render();};
+window.__go=go;
+window.__state=()=>S;
+
+/* ---------- service worker ---------- */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const show=()=>{const u=$('#upd'); if(u)u.classList.add('on');};
+    if(reg.waiting)show();
+    reg.addEventListener('updatefound',()=>{const nw=reg.installing; if(!nw)return;
+      nw.addEventListener('statechange',()=>{ if(nw.state==='installed'&&navigator.serviceWorker.controller)show(); });});
+  }).catch(()=>{});
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(refreshing)return; refreshing=true; location.reload(); });
+  const ub=$('#updBtn'); if(ub)ub.addEventListener('click',()=>{ navigator.serviceWorker.getRegistration().then(r=>{ if(r&&r.waiting)r.waiting.postMessage({type:'SKIP_WAITING'}); else location.reload(); }); });
+}
+render();
+</script>
+</body>
+</html>
