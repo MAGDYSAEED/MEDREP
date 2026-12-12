@@ -751,6 +751,8 @@ body{background:var(--bg)!important;background-image:none!important;font-size:15
 .p-chip.win{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-txt)}
 .p-chip.lose{background:var(--surface-2);color:var(--mut)}
 .p-chip.due{background:var(--gold-soft);border-color:transparent;color:var(--gold)}
+.p-hero-right{display:flex;align-items:center;gap:6px}
+button.p-chip{cursor:pointer;font-family:inherit}
 .p-chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}
 .p-chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .p-chips.scroll::-webkit-scrollbar{display:none}
@@ -864,6 +866,8 @@ body{background:var(--bg)!important;background-image:none!important;font-size:15
   mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 64px),transparent 100%);
 }
 .dInp{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.6px}
+input[type="date"].dInp{min-height:46px;padding-inline:12px;font-size:14px;color:var(--ink)}
+input[type="date"].dInp::-webkit-date-and-time-value{text-align:right}
 /* fix6 — theme pass + medical cues */
 [data-theme="light"]{
   --bg:#F4F5F1; --surface:#FFFFFF; --surface-2:#F2F3ED; --surface-3:#E6E8E0;
@@ -1317,6 +1321,7 @@ function legacyFromLocal() {
   return db;
 }
 var saveT = null;
+var EXP_EDIT = null, INC_EDIT = null;
 function save(silent) {
   DB.updatedAt = Date.now();
   try {
@@ -2431,9 +2436,9 @@ function openActForm(id, presetType) {
     '</select></div></div>' +
 
     '<div class="two"><div class="field"><label for="aDate">التاريخ</label>' +
-    '<input class="inp dInp" id="aDate" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="يوم/شهر/سنة" value="' + esc(a ? dText(a.date) : dText(today)) + '"></div>' +
+    '<input class="inp dInp" id="aDate" type="date" value="' + dISO(a ? a.date : today) + '"></div>' +
     '<div class="field"><label for="aFollow">متابعة في</label>' +
-    '<input class="inp dInp" id="aFollow" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="يوم/شهر/سنة" value="' + esc(a ? dText(a.follow) : '') + '"></div></div>' +
+    '<input class="inp dInp" id="aFollow" type="date" value="' + dISO(a ? a.follow : '') + '"></div></div>' +
 
     '<div class="field"><label for="aPhone">رقم التواصل</label>' +
     '<input class="inp" id="aPhone" type="tel" inputmode="tel" value="' + esc(a ? a.phone : '') + '" placeholder="اختياري"></div>' +
@@ -2593,7 +2598,8 @@ function renderBudget() {
 
   html += '<div class="hero" style="padding:16px">' +
     '<div class="hero-top"><span class="hero-k">الرصيد المتاح</span>' +
-    '<span class="hero-chip">' + monthLabel(b.monthKey) + '</span></div>' +
+    '<span class="row" style="gap:6px;align-items:center"><button class="hero-chip" data-act="budSet" style="cursor:pointer">تعديل الميزانية</button>' +
+    '<span class="hero-chip">' + monthLabel(b.monthKey) + '</span></span></div>' +
     '<div class="hero-nums" style="margin-top:8px"><span class="big num">' + num(bal) + '<i>ج.م</i></span>' +
     '<span class="sub">' + (tgt ? 'من ميزانية ' + num(tgt) + ' · اتصرف ' + pct + '%' : 'لسه محددتش ميزانية الشهر') + '</span></div>' +
     '<div class="hero-foot"><span class="pill">' + icon('dl', 's') + ' دخل <b class="num">' + num(inc) + '</b></span>' +
@@ -2615,7 +2621,7 @@ function renderBudget() {
   html += '<div class="sec"><div class="sec-head"><h2>المصروفات</h2><span class="muted" style="font-size:12px">' + exps.length + ' عملية</span></div>';
   if (exps.length) {
     html += '<div class="card pad" style="padding:4px 14px">' + exps.slice(0, 60).map(function (x) {
-      return '<div class="exp-row" data-act="budDelExp" data-id="' + x.id + '">' +
+      return '<div class="exp-row" data-act="budEditExp" data-id="' + x.id + '">' +
         '<span class="ce">' + catIcon(x.cat) + '</span>' +
         '<span class="et"><b>' + esc(x.cat || 'مصروف') + (x.area ? ' · ' + esc(x.area) : '') + '</b>' +
         '<span>' + esc(fmtDay(x.d || dateKey(new Date()))) + (x.note ? ' · ' + esc(x.note) : '') + '</span></span>' +
@@ -2631,7 +2637,7 @@ function renderBudget() {
   if (b.inc.length) {
     html += '<div class="sec"><div class="sec-head"><h2>الدخل</h2></div><div class="card pad" style="padding:4px 14px">' +
       b.inc.slice().sort(function (x, y) { return (y.d || '').localeCompare(x.d || ''); }).slice(0, 30).map(function (x) {
-        return '<div class="exp-row" data-act="budDelInc" data-id="' + x.id + '">' +
+        return '<div class="exp-row" data-act="budEditInc" data-id="' + x.id + '">' +
           '<span class="ce" style="color:var(--ok)">' + icon('dl', 's') + '</span>' +
           '<span class="et"><b>دخل</b><span>' + esc(fmtDay(x.d || dateKey(new Date()))) + (x.note ? ' · ' + esc(x.note) : '') + '</span></span>' +
           '<span class="ea num" style="color:var(--ok)">+' + num(x.amt) + '</span></div>';
@@ -2651,7 +2657,7 @@ function renderBudget() {
       }).join('') + '</div><div class="hint">دوس على أي شهر مقفول تشوف كل حركاته.</div></div>';
   }
 
-  html += '<div class="note-line">' + icon('lock', 's') + ' دوس على أي مصروف أو دخل عشان تمسحه</div>';
+  html += '<div class="note-line">' + icon('lock', 's') + ' دوس على أي مصروف أو دخل عشان تعدله</div>';
   el.innerHTML = html;
 }
 function openArchive(i) {
@@ -2685,32 +2691,69 @@ function openArchive(i) {
   html += '</div>';
   openSheet(html, { tall: true });
 }
-function openExpSheet() {
+function openExpSheet(editId) {
   var b = bud();
   var cats = b.cats.length ? b.cats : [['مواصلات', ''], ['أكل', ''], ['مياه', ''], ['اتصالات/كريدت', ''], ['القهوة', '']];
-  openSheet(sheetHead('مصروف جديد') + '<div class="sheet-body">' +
+  var cur = editId != null ? b.exp.filter(function (r) { return String(r.id) === String(editId); })[0] || null : null;
+  EXP_EDIT = cur;
+  var catNow = cur ? (cur.cat || '') : (cats[0] ? cats[0][0] : '');
+  var extraCat = (cur && catNow && !cats.some(function (c) { return c[0] === catNow; }))
+    ? '<button class="cat on" data-act="pickCat" data-v="' + esc(catNow) + '">' + catIcon(catNow) + ' ' + esc(catNow) + '</button>' : '';
+  openSheet(sheetHead(cur ? 'تعديل المصروف' : 'مصروف جديد') + '<div class="sheet-body">' +
     '<div class="field"><label for="bAmt">المبلغ (ج.م)</label>' +
-    '<input class="inp" id="bAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autofocus></div>' +
+    '<input class="inp" id="bAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="' + (cur ? cur.amt : '') + '"></div>' +
     '<div class="field"><label>التصنيف</label><div class="cat-chips" id="bCats">' +
     cats.map(function (c, i) {
-      return '<button class="cat' + (i === 0 ? ' on' : '') + '" data-act="pickCat" data-v="' + esc(c[0]) + '">' + catIcon(c[0]) + ' ' + esc(c[0]) + '</button>';
-    }).join('') + '</div>' +
+      var on = cur ? c[0] === catNow : i === 0;
+      return '<button class="cat' + (on ? ' on' : '') + '" data-act="pickCat" data-v="' + esc(c[0]) + '">' + catIcon(c[0]) + ' ' + esc(c[0]) + '</button>';
+    }).join('') + extraCat +
+    '</div>' +
     '<div class="row" style="gap:8px;margin-top:8px"><input class="inp" id="bNewCat" placeholder="تصنيف جديد" style="height:42px"><button class="mini" data-act="addCat">إضافة</button></div></div>' +
-    '<div class="two"><div class="field"><label for="bArea">المنطقة</label><input class="inp" id="bArea" placeholder="مثال المنطقة"></div>' +
-    '<div class="field"><label for="bDate">التاريخ</label><input class="inp dInp" id="bDate" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="يوم/شهر/سنة" value="' + dText(dateKey(new Date())) + '"></div></div>' +
-    '<div class="field"><label for="bNote">ملاحظة</label><input class="inp" id="bNote" placeholder="اختياري"></div>' +
-    '</div><div class="sheet-foot"><button class="btn" data-act="saveExp">حفظ المصروف</button></div>');
+    '<div class="two"><div class="field"><label for="bArea">المنطقة</label><input class="inp" id="bArea" placeholder="مثال المنطقة" value="' + esc(cur ? (cur.area || '') : '') + '"></div>' +
+    '<div class="field"><label for="bDate">التاريخ</label><input class="inp dInp" id="bDate" type="date" value="' + dISO(cur ? (cur.d || cur.date) : dateKey(new Date())) + '"></div></div>' +
+    '<div class="field"><label for="bNote">ملاحظة</label><input class="inp" id="bNote" placeholder="اختياري" value="' + esc(cur ? (cur.note || '') : '') + '"></div>' +
+    '</div><div class="sheet-foot">' +
+    '<button class="btn" data-act="saveExp">' + (cur ? 'حفظ التعديل' : 'حفظ المصروف') + '</button>' +
+    (cur ? '<button class="btn sec" data-act="budDelExp" data-id="' + esc(String(cur.id)) + '">مسح</button>' : '') +
+    '</div>');
 }
-function openIncSheet() {
-  openSheet(sheetHead('دخل جديد') + '<div class="sheet-body">' +
+function openIncSheet(editId) {
+  var b = bud();
+  var cur = editId != null ? b.inc.filter(function (r) { return String(r.id) === String(editId); })[0] || null : null;
+  INC_EDIT = cur;
+  openSheet(sheetHead(cur ? 'تعديل الدخل' : 'دخل جديد') + '<div class="sheet-body">' +
     '<div class="field"><label for="iAmt">المبلغ (ج.م)</label>' +
-    '<input class="inp" id="iAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autofocus></div>' +
+    '<input class="inp" id="iAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="' + (cur ? cur.amt : '') + '"></div>' +
     '<div class="two"><div class="field"><label for="iDate">التاريخ</label>' +
-    '<input class="inp dInp" id="iDate" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="يوم/شهر/سنة" value="' + dText(dateKey(new Date())) + '"></div>' +
-    '<div class="field"><label for="iNote">ملاحظة</label><input class="inp" id="iNote" placeholder="اختياري"></div></div>' +
-    '</div><div class="sheet-foot"><button class="btn" data-act="saveInc">حفظ الدخل</button></div>');
+    '<input class="inp dInp" id="iDate" type="date" value="' + dISO(cur ? (cur.d || cur.date) : dateKey(new Date())) + '"></div>' +
+    '<div class="field"><label for="iNote">ملاحظة</label><input class="inp" id="iNote" placeholder="اختياري" value="' + esc(cur ? (cur.note || '') : '') + '"></div></div>' +
+    '</div><div class="sheet-foot">' +
+    '<button class="btn" data-act="saveInc">' + (cur ? 'حفظ التعديل' : 'حفظ الدخل') + '</button>' +
+    (cur ? '<button class="btn sec" data-act="budDelInc" data-id="' + esc(String(cur.id)) + '">مسح</button>' : '') +
+    '</div>');
 }
 
+/* budget settings: start / target / reserve / safe */
+function openBudSet() {
+  var b = bud();
+  var dLeft = daysLeftIn(b.monthKey);
+  var exp = sumAmt(b.exp);
+  var remain = (+b.target || 0) - exp;
+  var auto = Math.max(0, Math.round(remain / dLeft));
+  openSheet(sheetHead('تعديل الميزانية') + '<div class="sheet-body">' +
+    '<div class="card pad" style="margin-bottom:12px;font-size:12.5px;line-height:1.7">' +
+    monthLabel(b.monthKey) + ' · اتصرف <b class="num">' + num(exp) + '</b> ج.م · فاضل <b class="num">' + num(Math.max(0, remain)) + '</b> ج.م · فاضل <b class="num">' + dLeft + '</b> يوم</div>' +
+    '<div class="two"><div class="field"><label for="mStart">فلوس بداية الشهر</label>' +
+    '<input class="inp" id="mStart" type="number" inputmode="decimal" min="0" step="any" value="' + (+b.start || 0) + '"></div>' +
+    '<div class="field"><label for="mTarget">ميزانية الشهر</label>' +
+    '<input class="inp" id="mTarget" type="number" inputmode="decimal" min="0" step="any" value="' + (+b.target || 0) + '"></div></div>' +
+    '<div class="two"><div class="field"><label for="mReserve">المبلغ المحجوز</label>' +
+    '<input class="inp" id="mReserve" type="number" inputmode="decimal" min="0" step="any" value="' + (+b.reserve || 0) + '"></div>' +
+    '<div class="field"><label for="mSafe">آمن يوميًا</label>' +
+    '<input class="inp" id="mSafe" type="number" inputmode="decimal" min="0" step="any" value="' + (+b.safe || 0) + '"></div></div>' +
+    '<div class="hint">لو سيبت «آمن يوميًا» فاضي، التطبيق يحسبه: الفاضل من الميزانية ÷ ' + dLeft + ' يوم = ' + auto + ' ج.م</div>' +
+    '</div><div class="sheet-foot"><button class="btn" data-act="saveBudSet">حفظ</button></div>');
+}
 /* ============================================================
    Export / import
    ============================================================ */
@@ -3100,6 +3143,20 @@ document.addEventListener('click', function (e) {
     /* budget */
     case 'budAddExp': openExpSheet(); break;
     case 'budAddInc': openIncSheet(); break;
+    case 'budEditExp': openExpSheet(id); break;
+    case 'budEditInc': openIncSheet(id); break;
+    case 'budSet': openBudSet(); break;
+    case 'saveBudSet': {
+      var bs = bud();
+      var nStart = +$('#mStart').value || 0, nTarget = +$('#mTarget').value || 0, nRes = +$('#mReserve').value || 0;
+      var safeRaw = String($('#mSafe').value || '').trim();
+      bs.start = nStart; bs.target = nTarget; bs.reserve = nRes;
+      var left = daysLeftIn(bs.monthKey);
+      var remain2 = nTarget - sumAmt(bs.exp);
+      bs.safe = safeRaw === '' ? Math.max(0, Math.round(remain2 / left)) : Math.max(0, +safeRaw || 0);
+      save(); closeSheet(); toast('اتحفظت الميزانية');
+      break;
+    }
     case 'pickCat': $$('#bCats .cat').forEach(function (b) { b.classList.toggle('on', b === t); }); break;
     case 'addCat': {
       var nc = ($('#bNewCat') || {}).value;
@@ -3118,20 +3175,39 @@ document.addEventListener('click', function (e) {
       var amt = +$('#bAmt').value;
       if (!amt) return toast('اكتب المبلغ');
       var catBtn = $('#bCats .cat.on');
-      b2.exp.push({
-        id: Date.now(), d: dParse($('#bDate').value) || dateKey(new Date()),
+      var dv = dParse($('#bDate').value) || dateKey(new Date());
+      var fields = {
         cat: catBtn ? catBtn.getAttribute('data-v') : 'مصروف',
-        area: $('#bArea').value.trim(), amt: amt, who: '', note: $('#bNote').value.trim()
-      });
-      save(); closeSheet(); toast('اتسجل المصروف');
+        area: $('#bArea').value.trim(), amt: amt, note: $('#bNote').value.trim(), d: dv, date: dv
+      };
+      var wasEdit = !!EXP_EDIT;
+      if (wasEdit) {
+        var ex0 = EXP_EDIT; EXP_EDIT = null;
+        var ix = b2.exp.indexOf(ex0);
+        if (ix > -1) b2.exp[ix] = Object.assign({}, ex0, fields);
+      } else {
+        fields.id = Date.now(); fields.who = '';
+        b2.exp.push(fields);
+      }
+      save(); closeSheet(); toast(wasEdit ? 'اتحفظ التعديل' : 'اتسجل المصروف');
       break;
     }
     case 'saveInc': {
       var b3 = bud();
       var amt2 = +$('#iAmt').value;
       if (!amt2) return toast('اكتب المبلغ');
-      b3.inc.push({ id: Date.now(), d: dParse($('#iDate').value) || dateKey(new Date()), amt: amt2, note: $('#iNote').value.trim() });
-      save(); closeSheet(); toast('اتسجل الدخل');
+      var dv2 = dParse($('#iDate').value) || dateKey(new Date());
+      var f2 = { amt: amt2, note: $('#iNote').value.trim(), d: dv2, date: dv2 };
+      var wasEdit2 = !!INC_EDIT;
+      if (wasEdit2) {
+        var ex1 = INC_EDIT; INC_EDIT = null;
+        var ix2 = b3.inc.indexOf(ex1);
+        if (ix2 > -1) b3.inc[ix2] = Object.assign({}, ex1, f2);
+      } else {
+        f2.id = Date.now();
+        b3.inc.push(f2);
+      }
+      save(); closeSheet(); toast(wasEdit2 ? 'اتحفظ التعديل' : 'اتسجل الدخل');
       break;
     }
     case 'budDelExp': {
@@ -3140,7 +3216,7 @@ document.addEventListener('click', function (e) {
       confirmBox({ title: 'مسح المصروف', body: (x.cat || '') + ' · ' + num(x.amt) + ' ج.م', ok: 'امسح', danger: true }).then(function (ok) {
         if (!ok) return;
         b4.exp = b4.exp.filter(function (r) { return String(r.id) !== String(id); });
-        save(); toast('اتمسح');
+        EXP_EDIT = null; save(); closeSheet(); toast('اتمسح');
       });
       break;
     }
@@ -3150,7 +3226,7 @@ document.addEventListener('click', function (e) {
       confirmBox({ title: 'مسح الدخل', body: num(y.amt) + ' ج.م', ok: 'امسح', danger: true }).then(function (ok) {
         if (!ok) return;
         b5.inc = b5.inc.filter(function (r) { return String(r.id) !== String(id); });
-        save(); toast('اتمسح');
+        INC_EDIT = null; save(); closeSheet(); toast('اتمسح');
       });
       break;
     }
@@ -3658,7 +3734,8 @@ function init() {
 
     h += '<div class="p-card p-hero">' +
       '<div class="p-hero-top"><span class="p-kick">الرصيد المتاح</span>' +
-      '<span class="p-chip">' + esc2(monthLabel(b.monthKey)) + '</span></div>' +
+      '<span class="p-hero-right"><button class="p-chip" data-act="budSet">' + icon('target','s') + ' تعديل الميزانية</button>' +
+      '<span class="p-chip">' + esc2(monthLabel(b.monthKey)) + '</span></span></div>' +
       '<div class="p-big">' + money2(bal) + '</div>' +
       '<div class="p-sub">' + (tgt ? 'من ميزانية ' + num(tgt) + ' · اتصرف ' + pct + '%' : 'لسه محددتش ميزانية الشهر') + '</div>' +
       (tgt ? '<div class="p-bar' + (pct > 100 ? ' over' : '') + '"><i style="width:' + Math.min(100, pct) + '%"></i></div>' : '') +
@@ -3680,7 +3757,7 @@ function init() {
     var exps = b.exp.slice().sort(function(x,y){ return (y.d||'').localeCompare(x.d||''); });
     h += pSection('المصروفات <span class="cnt">' + exps.length + '</span>');
     h += exps.length ? '<div class="p-list">' + exps.slice(0,60).map(function(x){
-      return '<div class="p-item" data-act="budDelExp" data-id="' + x.id + '">' +
+      return '<div class="p-item" data-act="budEditExp" data-id="' + x.id + '">' +
         '<span class="p-ib">' + catIcon(x.cat) + '</span>' +
         '<span class="p-it"><b>' + esc2(x.cat || 'مصروف') + (x.area ? ' · ' + esc2(x.area) : '') + '</b>' +
         '<span>' + esc2(fmtDay(x.d || dateKey(new Date()))) + (x.note ? ' · ' + esc2(x.note) : '') + '</span></span>' +
@@ -3691,7 +3768,7 @@ function init() {
     if (b.inc.length) {
       h += pSection('الدخل <span class="cnt">' + b.inc.length + '</span>');
       h += '<div class="p-list">' + b.inc.slice().sort(function(x,y){ return (y.d||'').localeCompare(x.d||''); }).slice(0,30).map(function(x){
-        return '<div class="p-item" data-act="budDelInc" data-id="' + x.id + '">' +
+        return '<div class="p-item" data-act="budEditInc" data-id="' + x.id + '">' +
           '<span class="p-ib ok">' + icon('dl','s') + '</span>' +
           '<span class="p-it"><b>دخل</b><span>' + esc2(fmtDay(x.d || dateKey(new Date()))) + (x.note ? ' · ' + esc2(x.note) : '') + '</span></span>' +
           '<span class="p-iv"><b class="num ok">+' + num(x.amt) + '</b></span></div>';
@@ -3711,7 +3788,7 @@ function init() {
       }).join('') + '</div>';
       h += '<div class="p-hint">دوس على أي شهر مقفول تشوف كل حركاته.</div>';
     }
-    h += '<div class="p-hint">دوس على أي مصروف أو دخل عشان تمسحه</div>';
+    h += '<div class="p-hint">دوس على أي مصروف أو دخل عشان تعدله</div>';
     el.innerHTML = h;
   };
 
@@ -3809,6 +3886,19 @@ function dText(iso){
   var m = String(iso || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   return m ? pad(m[3]) + '/' + pad(m[2]) + '/' + m[1] : '';
 }
+function dISO(v){
+  var t = String(v || '').trim();
+  if (/^\d{4}-\d{1,2}-\d{1,2}/.test(t)) return t.slice(0, 4) + '-' + pad(+t.slice(5, 7)) + '-' + pad(+t.slice(8, 10));
+  return dParse(t) || '';
+}
+function daysLeftIn(mk){
+  var now = new Date(), cur = monthKey(now);
+  var key = mk || cur;
+  var y = +key.slice(0, 4), m = +key.slice(5, 7);
+  var dim = new Date(y, m, 0).getDate();
+  var day = key === cur ? now.getDate() : 1;
+  return Math.max(1, dim - day + 1);
+}
 function dParse(v){
   var t = String(v || '').trim(), d, mo, y;
   var m = t.match(/^(\d{1,2})\s*[\/\-\.]\s*(\d{1,2})\s*[\/\-\.]\s*(\d{2,4})$/);
@@ -3823,14 +3913,7 @@ function dParse(v){
   if (dt.getMonth() !== mo - 1 || dt.getDate() !== d) return '';
   return y + '-' + pad(mo) + '-' + pad(d);
 }
-document.addEventListener('input', function (e) {
-  var t = e.target;
-  if (!t || !t.classList || !t.classList.contains('dInp')) return;
-  var v = String(t.value).replace(/\D/g, '').slice(0, 8), o = v.slice(0, 2);
-  if (v.length > 2) o += '/' + v.slice(2, 4);
-  if (v.length > 4) o += '/' + v.slice(4, 8);
-  if (t.value !== o) t.value = o;
-}, true);
+/* date fields are native <input type="date"> now: value is always YYYY-MM-DD */
 /* fix6 helpers */
 function medEmpty(sym, text){
   return '<div class="med-empty">' + icon(sym, 's') + '<span>' + esc(text) + '</span></div>';
