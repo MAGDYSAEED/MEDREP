@@ -1,4 +1,4 @@
-const V='medrep-v5';
+const V='medrep-v6';
 const CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',CDN];
 self.addEventListener('install',e=>{

@@ -8,76 +8,97 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#05070e;color:#eef3ff;font-family:"Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#08090B;color:#EDEFF2;font-family:"Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,sans-serif;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
 body{display:flex;flex-direction:column;overflow:hidden}
-#bg{position:fixed;inset:0;background:radial-gradient(62% 40% at 78% 8%,rgba(201,255,94,.14),transparent 72%),radial-gradient(56% 38% at 14% 26%,rgba(74,214,255,.13),transparent 72%),radial-gradient(80% 46% at 50% 104%,rgba(126,86,255,.20),transparent 76%),#05070e}
-#views{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px calc(126px + env(safe-area-inset-bottom))}
-#tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:3px;padding:6px;border-radius:18px;background:rgba(16,22,40,.92);border:1px solid rgba(150,180,255,.18);box-shadow:0 18px 40px -18px #000;z-index:30}
-#tabs button{flex:1;border:0;background:none;color:#8b9bbe;font:inherit;font-size:10.5px;padding:7px 0;border-radius:12px}
-#tabs button.on{background:#c9ff5e;color:#0a0d14;font-weight:700}
-h1{font-size:17px;font-weight:800;letter-spacing:-.3px}
-.sub{font-size:10.5px;color:#8494b8}
-.card{border-radius:18px;padding:12px 14px;background:linear-gradient(150deg,rgba(26,34,60,.94),rgba(13,18,34,.94));border:1px solid rgba(150,180,255,.16);box-shadow:0 18px 34px -22px #000,inset 0 1px 0 rgba(255,255,255,.06)}
-.glass{background:linear-gradient(160deg,rgba(30,40,70,.72),rgba(10,15,28,.86));border:1px solid rgba(150,180,255,.2)}
-.big{font-size:44px;font-weight:800;letter-spacing:-1.6px;line-height:1;background:linear-gradient(96deg,#f2ffd0,#c9ff5e 42%,#4ad6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bar{height:5px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:9px}
-.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#c9ff5e,#4ad6ff)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:15px;background:rgba(30,40,68,.55);border:1px solid rgba(150,180,255,.12);margin-bottom:8px}
-.row .nm{font-size:13.5px;font-weight:700}
-.row .mt{font-size:10px;color:#8494b8;margin-top:2px}
-.row .vv{font-size:15px;font-weight:800;color:#eaffb8}
-.grid3{display:flex;gap:8px;margin:10px 0}
-.grid3>div{flex:1;border-radius:15px;padding:10px;background:rgba(30,40,68,.6);border:1px solid rgba(150,180,255,.13)}
-.grid3 b{display:block;font-size:17px;font-weight:800;color:#eaffb8}
-.grid3 span{font-size:9px;color:#7f8fb4}
-.cta{width:100%;height:48px;border:0;border-radius:15px;font:inherit;font-size:13.5px;font-weight:800;color:#0a0d14;background:linear-gradient(96deg,#c9ff5e,#8ef27a);margin-top:6px}
-.gh{background:rgba(30,40,68,.8);color:#cfd9f2;border:1px solid rgba(150,180,255,.2)}
-input,select,textarea{width:100%;font:inherit;font-size:13px;color:#eef3ff;background:rgba(20,27,48,.9);border:1px solid rgba(150,180,255,.2);border-radius:13px;padding:10px 12px;margin-bottom:7px}
-input::placeholder{color:#5f6d90}
-label{font-size:10px;color:#8494b8;display:block;margin:2px 0 4px}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.pill{font-size:9.5px;padding:4px 9px;border-radius:20px;background:rgba(201,255,94,.1);color:#c9ff5e;border:1px solid rgba(201,255,94,.28)}
-.pill.g{background:rgba(74,214,255,.1);color:#7fe4ff;border-color:rgba(74,214,255,.3)}
-#hero{position:relative;height:262px;margin:2px -14px 0}
-#hero canvas{width:100%;height:100%;display:block;touch-action:none}
-#kpi{position:absolute;inset:8px 14px auto auto;text-align:left;pointer-events:none;z-index:2}
-.sheet{position:relative;margin-top:-26px;border-radius:24px 24px 0 0;padding:12px 0 0}
-.sh{display:flex;justify-content:space-between;font-size:11px;color:#8fa0c6;margin-bottom:8px}
-.sh b{color:#d5dffa;font-size:12.5px}
-#rsheet{position:fixed;left:0;right:0;bottom:0;padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:76vh;overflow-y:auto;transform:translateY(103%);transition:transform .44s cubic-bezier(.2,.9,.2,1);border-radius:26px 26px 0 0;padding:14px 14px 20px;background:linear-gradient(180deg,rgba(22,30,52,.98),rgba(8,12,22,.99));border:1px solid rgba(150,180,255,.2);border-bottom:0;box-shadow:0 -30px 60px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08);z-index:40;will-change:transform}
-#rsheet.on{transform:translateY(0)}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:#c9ff5e;color:#0a0d14;font-size:12px;font-weight:700;padding:9px 16px;border-radius:20px;transition:.25s;z-index:60;pointer-events:none}
-#toast.on{opacity:1;transform:translateX(-50%)}
-#upd{position:fixed;left:12px;right:12px;top:10px;z-index:50;display:none;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#c9ff5e;color:#0a0d14;font-size:11.5px;font-weight:700}
+#bg{position:fixed;inset:0;background:#08090B}
+#views{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(168px + env(safe-area-inset-bottom))}
+@keyframes vin{from{opacity:.35;transform:translate3d(var(--dir,16px),0,0)}to{opacity:1;transform:none}}
+#views.anim{animation:vin .26s cubic-bezier(.2,.9,.2,1)}
+.doc{transition:transform .16s cubic-bezier(.2,.9,.2,1),background-color .16s,border-color .16s}
+.doc:active{transform:scale(.984);background:#171A1F;border-color:#2B2E34}
+.plus{transition:transform .14s cubic-bezier(.2,.9,.2,1)}
+.plus:active{transform:scale(.88)}
+.btn{transition:transform .14s cubic-bezier(.2,.9,.2,1),filter .14s}
+.btn:active{transform:scale(.975);filter:brightness(.94)}
+#tabs button{transition:color .18s}
+#tabs svg{transition:transform .18s cubic-bezier(.2,.9,.2,1)}
+#tabs button:active svg{transform:scale(.86)}
+.line{transition:background-color .15s}
+[data-act="area"]:active,[data-act="spec"]:active{background:#15171C}
+#sheet{transition:transform .3s cubic-bezier(.2,.9,.2,1);will-change:transform;touch-action:none}
+.qc button{transition:transform .12s,background-color .12s,border-color .12s}
+.qc button:active{transform:scale(.96)}
+.top{padding:20px 0 0}
+.kick{font-size:10.5px;color:#6C7178;letter-spacing:.6px}
+h1{font-size:27px;font-weight:800;letter-spacing:-.7px;margin-top:6px;line-height:1.1}
+h1 em{font-style:normal;color:#D9FF57}
+.sub{font-size:12px;color:#8A9099;margin-top:7px}
+.seg{display:flex;gap:6px;margin:16px 0 0;overflow-x:auto;padding-bottom:2px}
+.seg button{flex:0 0 auto;font:inherit;font-size:11.5px;padding:8px 13px;border-radius:9px;color:#8A9099;border:1px solid transparent;background:none}
+.seg button.on{color:#D9FF57;border-color:rgba(217,255,87,.35);background:rgba(217,255,87,.05);font-weight:700}
+.list{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.doc{display:flex;align-items:center;gap:14px;background:#121316;border:1px solid #1D1F24;border-radius:16px;padding:14px 14px 14px 12px;box-shadow:0 12px 22px -20px #000}
+.doc .info{flex:1;min-width:0}
+.doc .nm{font-size:16.5px;font-weight:700;letter-spacing:-.2px}
+.doc .mt{font-size:11.5px;color:#8A9099;margin-top:4px}
+.doc .lst{font-size:10.5px;color:#5E646C;margin-top:5px}
+.plus{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#D9FF57;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:700;line-height:1;border:0;font-family:inherit}
+.num{font-size:15px;font-weight:700;color:#D9FF57;text-align:center;min-width:26px}
+.num small{display:block;font-size:9.5px;color:#5E646C;font-weight:400;margin-top:2px}
+.card{background:#121316;border:1px solid #1D1F24;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 12px 22px -20px #000}
+.card h2{font-size:12px;font-weight:700;color:#8A9099;letter-spacing:.3px;margin-bottom:4px}
+.big{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.05;margin-top:6px}
+.big em{font-style:normal;color:#D9FF57}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #1A1C20}
+.line:last-child{border-bottom:0}
+.line .k{font-size:13.5px;color:#C7CDD4}
+.line .v{font-size:16px;font-weight:700;letter-spacing:-.2px}
+.line .v.warn{color:#FFB4A2}
+.line .v.good{color:#D9FF57}
+.bar{height:6px;border-radius:6px;background:#1A1C20;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:#D9FF57}
+.field{width:100%;font:inherit;font-size:14px;color:#EDEFF2;background:#0D0E11;border:1px solid #24262B;border-radius:11px;padding:13px 14px;margin-top:9px}
+.field::placeholder{color:#5E646C}
+select.field{appearance:none}
+.btn{width:100%;height:56px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:800;color:#0B0C0E;background:#D9FF57;margin-top:12px;letter-spacing:-.2px}
+.btn.gh{background:#16171B;color:#C7CDD4;border:1px solid #24262B}
+.btn.sm{height:46px;font-size:13px;margin-top:10px}
+#tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:2px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,9,11,.86),#08090B 40%);border-top:1px solid #1A1C20;z-index:30}
+#tabs button{flex:1;border:0;background:none;font:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0 6px;color:#63686F;position:relative}
+#tabs button.on{color:#D9FF57}
+#tabs button.on:after{content:"";position:absolute;bottom:-2px;left:26%;right:26%;height:2px;border-radius:2px;background:#D9FF57}
+#tabs svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#tabs .lb{font-size:9.5px}
+#tabs button.on .lb{font-weight:700}
+#sheetWrap{position:fixed;inset:0;z-index:40;display:none}
+#sheetWrap.on{display:block}
+#sheetDim{position:absolute;inset:0;background:rgba(5,6,8,.62)}
+#sheet{position:absolute;left:0;right:0;bottom:0;background:#111215;border-top:1px solid #24262B;border-radius:24px 24px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -30px 60px -30px #000}
+.grab{width:36px;height:3px;border-radius:3px;background:#2E3138;margin:0 auto 16px}
+#sheet h2{font-size:22px;font-weight:800;letter-spacing:-.5px}
+#sheet .sm{font-size:11.5px;color:#8A9099;margin-top:6px}
+.qc{display:flex;gap:7px;margin-top:16px}
+.qc button{flex:1;font:inherit;text-align:center;font-size:12px;padding:11px 0;border-radius:11px;background:#16171B;border:1px solid #24262B;color:#9AA1AA}
+.qc button.on{background:rgba(217,255,87,.06);border-color:rgba(217,255,87,.45);color:#D9FF57;font-weight:700}
+.hint{text-align:center;font-size:11px;color:#5E646C;margin-top:11px}
+#toast{position:fixed;left:20px;right:20px;top:14px;background:#15161A;border:1px solid #26282D;border-right:2px solid #D9FF57;border-radius:12px;padding:11px 13px;font-size:12px;font-weight:600;color:#DDE1E6;z-index:60;display:none;justify-content:space-between;align-items:center;gap:10px}
+#toast.on{display:flex}
+#toast button{border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:#D9FF57}
+#upd{position:fixed;left:20px;right:20px;top:14px;z-index:55;display:none;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;background:#15161A;border:1px solid #26282D;border-right:2px solid #D9FF57;color:#DDE1E6;font-size:12px;font-weight:600}
 #upd.on{display:flex}
-#upd button{border:0;background:#0a0d14;color:#c9ff5e;font:inherit;font-size:11px;font-weight:700;padding:6px 12px;border-radius:10px}
-.filters{display:flex;gap:6px;margin-bottom:8px}
-.filters select{margin:0;font-size:11.5px;padding:8px 10px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
-.chips button{flex:0 0 auto;font:inherit;font-size:11px;padding:7px 12px;border-radius:20px;border:1px solid rgba(150,180,255,.2);background:rgba(30,40,68,.6);color:#b9c6e2}
-.chips button.on{background:#c9ff5e;color:#0a0d14;border-color:#c9ff5e;font-weight:700}
-.empty{text-align:center;color:#6d7b9e;font-size:12px;padding:26px 10px}
-.note{font-size:10px;color:#6d7b9e;line-height:1.6}
-.fabwrap{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:35;pointer-events:none}
-.fabwrap .cta{pointer-events:auto;box-shadow:0 16px 34px -12px rgba(180,240,90,.5)}
-</style>
+#upd button{border:0;background:#D9FF57;color:#0B0C0E;font:inherit;font-size:11px;font-weight:800;padding:6px 12px;border-radius:9px}
+.empty{text-align:center;color:#5E646C;font-size:12.5px;padding:28px 10px}
+.note{font-size:11px;color:#5E646C;line-height:1.7;margin-top:8px}
+.tag{display:inline-block;font-size:10px;color:#8A9099;border:1px solid #24262B;border-radius:20px;padding:3px 9px;margin:2px 0 0 4px}</style>
 </head>
 <body>
 <div id="bg"></div>
 <div id="upd"><span>نسخة جديدة جاهزة</span><button id="updBtn">تحديث</button></div>
 <div id="views"></div>
-<nav id="tabs">
-<button data-v="home" class="on">الرئيسية</button>
-<button data-v="doctors">الأطباء</button>
-<button data-v="sales">مبيعات</button>
-<button data-v="budget">مصروفات</button>
-<button data-v="more">المزيد</button>
-</nav>
-<div id="rsheet"></div>
+<nav id="tabs"><button data-v="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span class="lb">الرئيسية</span></button><button data-v="docs"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c0-3.6 2.9-5.6 6.5-5.6S18.5 16.4 18.5 20"/></svg><span class="lb">الأطباء</span></button><button data-v="visits"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M9 13.5l2.2 2.2L15.5 11"/></svg><span class="lb">الزيارات</span></button><button data-v="sales"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 19v-5M12 19V9M17 19v-8"/></svg><span class="lb">المبيعات</span></button><button data-v="budget"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M3.5 10.5h17"/></svg><span class="lb">المصروفات</span></button><button data-v="more"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg><span class="lb">المزيد</span></button></nav>
 <div id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<div id="sheetWrap"><div id="sheetDim" data-act="closeSheet"></div><div id="sheet"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -89,18 +110,24 @@ const blank=()=>({v:1,docs:[],areas:[],specs:[],sales:{target:0,commission:1,act
 let S=blank();
 try{const raw=localStorage.getItem(KEY); if(raw)S=Object.assign(blank(),JSON.parse(raw));}catch(e){}
 const save=()=>{S._ts=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} if(window.__cloudPush)window.__cloudPush();};
-const fmt=n=>{const x=Number(n||0);return x.toLocaleString('en-US',{maximumFractionDigits:1});};
+const fmt=(n,d)=>{const x=Number(n||0);return x.toLocaleString('en-US',{maximumFractionDigits:d===undefined?1:d,minimumFractionDigits:d||0});};
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const now=()=>new Date();
 const dstr=t=>{const d=new Date(t);return d.getDate()+' '+MON[d.getMonth()];};
-const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'النهاردة':d===1?'امبارح':'من '+d+' يوم';};
+const agoWord=n=>n===1?'من يوم':n===2?'من يومين':(n>=3&&n<=10)?('من '+n+' أيام'):(n<=99?('من '+n+' يومًا'):('من '+n+' يوم'));
+const ago=t=>{const d=Math.floor((Date.now()-t)/864e5);return d<=0?'النهاردة':d===1?'امبارح':agoWord(d);};
 const qKey=d=>{const x=d||now();return x.getFullYear()+'-Q'+(Math.floor(x.getMonth()/3)+1);};
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600);};
+const monthName=k=>{const m=/^(\d{4})-(\d{2})$/.exec(String(k||''));return m?(MON[Number(m[2])-1]+' '+m[1]):(k||'');};
+const toast=(m,undo)=>{const t=$('#toast');
+  t.innerHTML=undo?`<span>${m}</span><button data-act="undo">تراجع</button>`:`<span>${m}</span>`;
+  t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),undo?4200:2000);};
 const todayIdx=()=>now().getDay();
 const docVisits=d=>Array.isArray(d.visits)?d.visits:[];
 const lastVisit=d=>{const v=docVisits(d);return v.length?Math.max(...v.map(x=>x.t||0)):(d.metAt||0);};
-const todayDocs=()=>S.docs.filter(d=>Array.isArray(d.days)&&d.days.includes(todayIdx()));
+const isToday=d=>Array.isArray(d.days)&&d.days.includes(todayIdx());
+const todayDocs=()=>S.docs.filter(isToday);
+const countBy=(key)=>S.docs.reduce((m,d)=>{if(!isToday(d))return m;const k=d[key]||'—';m[k]=(m[k]||0)+1;return m;},{});
 const salesTotal=()=>{const q=qKey();return (S.sales.activities||[]).filter(a=>a.type==='صفقة'&&(a.status||'')!=='متوقف'&&qKey(new Date(a.date||a.created||Date.now()))===q).reduce((s,a)=>s+Number(a.amount||0),0);};
 const deals=()=>(S.sales.activities||[]).filter(a=>a.type==='صفقة');
 const cur=S=>S.budget&&S.budget.cur;
@@ -121,174 +148,226 @@ function normB(){
 /* ---------- router ---------- */
 let view='home', arg=null;
 function go(v,a){view=v;arg=a;render();}
+const ORDER=['home','docs','visits','sales','budget','more'];
+let lastIdx=0;
 function render(){
   normB();
-  if(view!=='home'&&sheetId)closeSheet();
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='rec'?'doctors':view)));
-  disposeHero();
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='rec'?'docs':view)));
   const host=$('#views');
   host.scrollTop=0;
-  host.innerHTML=({home:vHome,doctors:vDoctors,rec:vRec,sales:vSales,budget:vBudget,more:vMore}[view]||vHome)();
-  if(view==='home')mountHero();
+  const idx=ORDER.indexOf(view==='rec'?'docs':view);
+  const dir=(idx>=0&&lastIdx>=0&&idx<lastIdx)?-18:18;
+  if(idx>=0)lastIdx=idx;
+  host.innerHTML=({home:vHome,docs:vDoctors,rec:vRec,visits:vVisits,sales:vSales,budget:vBudget,more:vMore}[view]||vHome)();
+  host.style.setProperty('--dir',dir+'px');
+  host.classList.remove('anim'); void host.offsetWidth; host.classList.add('anim');
+  countUp(host);
+}
+function countUp(host){
+  const els=[...host.querySelectorAll('h1 em, .big em')].filter(e=>/[0-9]/.test(e.textContent));
+  els.forEach(el=>{
+    const raw=el.textContent.replace(/[^0-9.]/g,'');
+    const target=Number(raw); if(!isFinite(target)||target<=0)return;
+    const dec=raw.indexOf('.')>=0?1:0, t0=performance.now(), dur=520;
+    const step=now=>{
+      const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*e,dec);
+      if(p<1)requestAnimationFrame(step); else el.textContent=fmt(target,dec);
+    };
+    requestAnimationFrame(step);
+  });
 }
 
-/* ---------- home ---------- */
+/* ---------- shared row ---------- */
+function docRow(d,plus){
+  const vs=docVisits(d), last=lastVisit(d);
+  return `<div class="doc" data-act="doc" data-id="${d.id}">
+    <div class="info"><div class="nm">${d.name||'—'}</div>
+      <div class="mt">${[d.spec,d.area,d.from?d.from+'—'+d.to:''].filter(Boolean).join(' · ')}</div>
+      <div class="lst">${vs.length?'آخر زيارة '+ago(last)+' · '+vs.length+' زيارة':'مفيش زيارات مسجلة'}</div></div>
+    ${plus?`<button class="plus" data-act="visit" data-id="${d.id}">+</button>`:`<div class="num">${vs.length}<small>زيارة</small></div>`}
+  </div>`;
+}
+const allVisits=()=>S.docs.reduce((acc,d)=>acc.concat(docVisits(d).map(v=>({t:v.t||0,n:v.n||'',doc:d}))),[]).sort((x,y)=>y.t-x.t);
+
+/* ---------- home: today's doctors ---------- */
 function vHome(){
-  const q=salesTotal(), tgt=Number(S.sales.target||0), pct=tgt?Math.min(100,q/tgt*100):0;
-  const td=todayDocs().slice(0,4);
-  return `<div class="hd"><div><div class="sub">صباح الخير يا ماجدي</div><h1>${DAYS[todayIdx()]} ${now().getDate()} ${MON[now().getMonth()]}</h1></div><div class="pill">${qKey()}</div></div>
-  <div id="hero"><div id="kpi"><div class="sub">مبيعات الربع</div><div class="big">${fmt(q)}</div><div class="sub">هدف ${fmt(tgt)} · ${pct.toFixed(1)}%</div><div class="bar" style="width:132px"><i style="width:${Math.max(pct,1.2)}%"></i></div></div></div>
-  <div class="sheet">
-    <div class="sh"><b>عندهم عيادة النهاردة</b><span>${todayDocs().length} طبيب · بتبين ${td.length}</span></div>
-    ${td.length?td.map(d=>`<div class="row" data-act="doc" data-id="${d.id}"><div><div class="nm">${d.name||'—'}</div><div class="mt">${d.spec||''} · ${d.area||''} · ${d.from||''}—${d.to||''}</div></div><div class="vv">${docVisits(d).length}</div></div>`).join(''):'<div class="empty">مفيش زيارات متسجلة النهاردة</div>'}
-    ${todayDocs().length>td.length?`<button class="cta gh" data-act="goToday" style="margin:2px 0 8px">شوف الـ${todayDocs().length} طبيب</button>`:''}
-    <div class="grid3"><div><b>${S.docs.length}</b><span>طبيب</span></div><div><b>${S.docs.reduce((s,d)=>s+docVisits(d).length,0)}</b><span>زيارة</span></div><div><b>${S.areas.length}</b><span>منطقة</span></div></div>
-  </div>
-  <div class="fabwrap"><button class="cta" data-act="go" data-v="doctors">+ سجل زيارة</button></div>`;
+  const td=todayDocs(), shown=td.slice(0,40);
+  return `<div class="top"><div class="kick">${DAYS[todayIdx()]} ${now().getDate()} ${MON[now().getMonth()]} · ${qKey()}</div>
+  <h1>النهاردة <em>${fmt(td.length)}</em> طبيب</h1>
+  <div class="sub">عندهم عيادة النهاردة · اضغط + على اللي زورته</div></div>
+  <div class="seg"><button class="on" data-act="goToday">عندهم عيادة النهاردة (${td.length})</button><button data-act="goAll">كل الأطباء (${S.docs.length})</button></div>
+  <div class="list">${shown.map(d=>docRow(d,true)).join('')||'<div class="empty">مفيش أطباء عندهم عيادة النهاردة</div>'}</div>
+  ${td.length>shown.length?`<button class="btn gh sm" data-act="goToday">شوف الـ${td.length} كلهم في تبويب الأطباء</button>`:''}`;
 }
-let HERO=null;
-function mountHero(){
-  const el=$('#hero'); if(!el||typeof THREE==='undefined')return;
-  const canvas=document.createElement('canvas'); el.appendChild(canvas);
-  const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  r.setPixelRatio(Math.min(devicePixelRatio||1,2)); r.setClearAlpha(0); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.06;
-  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(40,1,.1,100); cam.position.set(0,.15,9.4);
-  const hero=new THREE.Group(); sc.add(hero);
-  const g=new THREE.Group(); g.rotation.set(.38,0,.13); g.scale.setScalar(.98); hero.add(g);
-  const planet=new THREE.Mesh(new THREE.IcosahedronGeometry(.92,2),new THREE.MeshStandardMaterial({color:0x2a3a63,metalness:.82,roughness:.3,flatShading:true,emissive:0x122040,emissiveIntensity:1.1}));
-  g.add(planet);
-  const ringMat=new THREE.MeshStandardMaterial({color:0x0b1220,metalness:.6,roughness:.35,emissive:0xc9ff5e,emissiveIntensity:.95});
-  const rA=new THREE.Mesh(new THREE.TorusGeometry(1.58,.01,8,170),ringMat); rA.rotation.x=Math.PI/2; g.add(rA);
-  const rB=new THREE.Mesh(new THREE.TorusGeometry(1.86,.009,8,170),new THREE.MeshStandardMaterial({color:0x0b1220,metalness:.5,roughness:.4,emissive:0x4ad6ff,emissiveIntensity:.85})); rB.rotation.x=Math.PI/2; g.add(rB);
-  const disc=new THREE.Mesh(new THREE.RingGeometry(1.3,1.92,110,1),new THREE.MeshBasicMaterial({color:0x9fe6ff,transparent:true,opacity:.06,side:THREE.DoubleSide,depthWrite:false})); disc.rotation.x=-Math.PI/2; g.add(disc);
-  const PAL=[0xc9ff5e,0x4ad6ff,0x7e56ff,0xff7ab8,0x8ef27a,0xffc94a,0x5ee0ff,0xb07bff,0x9dffcf];
-  const N=Math.min(417,Math.max(60,S.docs.length||417));
-  const belt=new THREE.InstancedMesh(new THREE.SphereGeometry(.023,8,8),new THREE.MeshStandardMaterial({metalness:.2,roughness:.5,emissiveIntensity:1.05,transparent:true,opacity:.92}),N);
-  const dm=new THREE.Object3D(), cl=new THREE.Color();
-  for(let i=0;i<N;i++){const a=i*2.399963,rr=1.5+((i*37)%27)*.02,y=((i*17)%100/100-.5)*.26;
-    dm.position.set(Math.cos(a)*rr,y,Math.sin(a)*rr); dm.scale.setScalar(.8+((i*53)%7)*.07); dm.updateMatrix(); belt.setMatrixAt(i,dm.matrix); cl.setHex(PAL[(i*7)%9]); belt.setColorAt(i,cl);}
-  belt.instanceMatrix.needsUpdate=true; if(belt.instanceColor)belt.instanceColor.needsUpdate=true; g.add(belt);
-  sc.add(new THREE.AmbientLight(0x33456e,2.4));
-  const k=new THREE.DirectionalLight(0xffffff,2.8); k.position.set(4,6,6); sc.add(k);
-  const f=new THREE.DirectionalLight(0x9fc4ff,1.1); f.position.set(-2,1,8); sc.add(f);
-  const pl=new THREE.PointLight(0xc9ff5e,95,18,2); pl.position.set(-3.4,1.8,2.8); sc.add(pl);
-  const pc=new THREE.PointLight(0x4ad6ff,75,18,2); pc.position.set(3.2,-2.2,2,2); sc.add(pc);
-  const pv=new THREE.PointLight(0x7e56ff,45,18,2); pv.position.set(0,3.6,-3.2); sc.add(pv);
-  const fit=()=>{const w=el.clientWidth||390,h=el.clientHeight||322; r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();};
-  fit(); addEventListener('resize',fit);
-  let rot=0,v=0,drag=false,lx=0,tilt=0,tt=0,raf=0;
-  const draw=()=>{hero.rotation.y=rot; hero.rotation.x=tilt; hero.position.y=.05+Math.sin(performance.now()*.0016)*.045; r.render(sc,cam);};
-  const loop=()=>{if(!drag){rot+=v; v*=.955; rot+=.00035;} tilt+=(tt-tilt)*.12; draw(); raf=requestAnimationFrame(loop);};
-  const dn=e=>{drag=true; lx=e.clientX; v=0;};
-  const mv=e=>{if(!drag)return; const dx=e.clientX-lx; lx=e.clientX; rot+=dx*.011; v=dx*.0042; tt=-.1*Math.min(1,Math.abs(dx)/40);};
-  const up=()=>{drag=false; tt=0;};
-  canvas.addEventListener('pointerdown',dn); addEventListener('pointermove',mv); addEventListener('pointerup',up);
-  window.__frame=(t,ry)=>{ if(typeof ry==='number')rot=ry; hero.rotation.y=rot; hero.rotation.x=tilt; hero.position.y=.05+Math.sin(t*.0016)*.045; r.render(sc,cam); };
-  window.__pause=()=>{ if(raf){cancelAnimationFrame(raf); raf=0;} };
-  raf=requestAnimationFrame(loop);
-  HERO={stop(){cancelAnimationFrame(raf); removeEventListener('resize',fit); removeEventListener('pointermove',mv); removeEventListener('pointerup',up);
-    [planet,rA,rB,disc,belt].forEach(o=>o.geometry.dispose()); ringMat.dispose(); r.dispose(); canvas.remove();}};
-}
-function disposeHero(){ if(HERO){HERO.stop(); HERO=null;} }
 
 /* ---------- doctors ---------- */
-let fArea='',fSpec='',fq='',fToday=false,cap=80;
+let fArea='',fSpec='',fq='',fToday=true,cap=40;
 function vDoctors(){
   const q=fq.trim();
   const list=S.docs.filter(d=>(!fToday||(Array.isArray(d.days)&&d.days.includes(todayIdx())))&&(!fArea||d.area===fArea)&&(!fSpec||d.spec===fSpec)&&(!q||(d.name||'').includes(q)||(d.place||'').includes(q)));
   const shown=list.slice(0,cap);
-  return `<div class="hd"><div><h1>الأطباء</h1><div class="sub">${list.length} من ${S.docs.length}</div></div><div class="pill g">${todayDocs().length} عليهم دور النهاردة</div></div>
-  <div class="chips"><button class="${fToday?'on':''}" data-act="today">عندهم عيادة النهاردة (${todayDocs().length})</button><button class="${fToday?'':'on'}" data-act="all">كل الأطباء (${S.docs.length})</button></div>
-  <input id="q" placeholder="ابحث بالاسم أو المكان" value="${q.replace(/"/g,'&quot;')}">
-  <div class="filters"><select id="fa"><option value="">كل المناطق</option>${S.areas.map(a=>`<option ${a===fArea?'selected':''}>${a}</option>`).join('')}</select>
-  <select id="fs"><option value="">كل التخصصات</option>${S.specs.map(a=>`<option ${a===fSpec?'selected':''}>${a}</option>`).join('')}</select></div>
-  ${shown.map(d=>`<div class="row" data-act="doc" data-id="${d.id}"><div><div class="nm">${d.name||'—'}</div><div class="mt">${d.spec||''} · ${d.area||''}</div></div><div class="vv">${docVisits(d).length}</div></div>`).join('')}
-  ${list.length>shown.length?`<button class="cta gh" data-act="more" style="margin-top:4px">شوف ${Math.min(80,list.length-shown.length)} كمان (${list.length-shown.length} متبقي)</button>`:''}
-  ${list.length?'':'<div class="empty">مفيش نتايج</div>'}`;
+  return `<div class="top"><div class="kick">تبويب الأطباء</div><h1><em>${fmt(list.length)}</em> طبيب</h1>
+  <div class="sub">${fToday?'الفلتر على اللي عندهم عيادة النهاردة':'كل الأطباء'} · بتبين ${shown.length}</div></div>
+  <div class="seg"><button class="${fToday?'on':''}" data-act="today">عندهم عيادة النهاردة (${todayDocs().length})</button><button class="${fToday?'':'on'}" data-act="all">كل الأطباء (${S.docs.length})</button></div>
+  <input class="field" id="q" placeholder="ابحث بالاسم أو المكان" value="${q.replace(/"/g,'&quot;')}">
+  <div class="seg"><select class="field" id="fa" style="margin:0;padding:11px 12px;font-size:12.5px"><option value="">كل المناطق</option>${S.areas.map(x=>`<option ${x===fArea?'selected':''}>${x}</option>`).join('')}</select>
+  <select class="field" id="fs" style="margin:0;padding:11px 12px;font-size:12.5px"><option value="">كل التخصصات</option>${S.specs.map(x=>`<option ${x===fSpec?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="list">${shown.map(d=>docRow(d,false)).join('')||'<div class="empty">مفيش نتايج</div>'}</div>
+  ${list.length>shown.length?`<button class="btn gh sm" data-act="more">شوف ${Math.min(80,list.length-shown.length)} كمان (${list.length-shown.length} متبقي)</button>`:''}`;
+}
+
+/* ---------- visits ---------- */
+function vVisits(){
+  const all=allVisits(), shown=all.slice(0,80);
+  return `<div class="top"><div class="kick">تبويب الزيارات</div><h1><em>${fmt(all.length)}</em> زيارة</h1>
+  <div class="sub">كل الزيارات المسجلة عند كل الأطباء · الأحدث الأول</div></div>
+  <div class="list">${shown.map(v=>`<div class="doc" data-act="doc" data-id="${v.doc.id}">
+    <div class="info"><div class="nm">${v.doc.name||'—'}</div><div class="mt">${v.n||'زيارة'} · ${dstr(v.t)}</div>
+    <div class="lst">${[v.doc.spec,v.doc.area].filter(Boolean).join(' · ')}</div></div>
+    <div class="num">${ago(v.t)}</div></div>`).join('')||'<div class="empty">مفيش زيارات مسجلة</div>'}</div>
+  ${all.length>shown.length?`<div class="note">بتبين آخر ${shown.length} من ${all.length}</div>`:''}`;
 }
 
 /* ---------- record ---------- */
-function recBody(d){
-  const vs=docVisits(d).slice().sort((a,b)=>(b.t||0)-(a.t||0));
-  const month=vs.filter(x=>new Date(x.t).getMonth()===now().getMonth()).length;
-  return `<div class="grid3"><div><b>${vs.length}</b><span>زيارات</span></div><div><b>${vs.length?ago(vs[0].t):'—'}</b><span>آخر زيارة</span></div><div><b>${month}</b><span>الشهر ده</span></div></div>
-  <div class="card glass" style="display:flex;justify-content:space-between;font-size:12px"><span>المواعيد</span><b style="color:#eaffb8">${d.from||'—'} — ${d.to||'—'} · ${(d.days||[]).map(x=>DAYS[x]).join(' ')}</b></div>
-  ${d.desc?`<div class="note" style="margin:8px 2px">${d.desc}</div>`:''}
-  <div style="display:flex;gap:8px;margin:10px 0">
-    <button class="cta gh" data-act="call" data-tel="${d.phone||''}" style="flex:1">☎ اتصال</button>
-    <button class="cta gh" data-act="map" data-q="${encodeURIComponent((d.place||'')+' '+(d.area||''))}" style="flex:1">◎ خريطة</button>
-  </div>
-  <div class="card"><label>ملاحظة الزيارة</label><input id="vn" placeholder="عينة، متابعة، طلب…">
-  <button class="cta" data-act="addvisit" data-id="${d.id}">سجل زيارة</button></div>
-  <div class="sh" style="margin-top:14px"><b>سجل الزيارات</b><span>${vs.length}</span></div>
-  ${vs.slice(0,12).map(v=>`<div class="row"><div><div class="nm">${v.n||'زيارة'}</div><div class="mt">${dstr(v.t)}</div></div><div class="vv" style="font-size:11px;color:#8494b8">${ago(v.t)}</div></div>`).join('')||'<div class="empty">مفيش زيارات لسه</div>'}`;
-}
-let sheetId=null;
-function openSheet(id){
-  const d=S.docs.find(x=>String(x.id)===String(id)); const el=document.getElementById('rsheet'); if(!d||!el)return;
-  sheetId=id;
-  el.innerHTML=`<div class="hd"><div><h1>${d.name||'—'}</h1><div class="sub">${d.spec||''} · ${d.area||''}${d.place?' · '+d.place:''}</div></div><button class="pill" data-act="closeSheet" style="font-size:15px;padding:6px 12px">✕</button></div>`+recBody(d);
-  el.scrollTop=0; el.classList.add('on');
-}
-function closeSheet(){ const el=document.getElementById('rsheet'); if(el)el.classList.remove('on'); sheetId=null; }
 function vRec(){
   const d=S.docs.find(x=>String(x.id)===String(arg));
   if(!d)return '<div class="empty">الطبيب مش موجود</div>';
-  return `<div class="hd"><div style="display:flex;gap:9px;align-items:center"><button class="pill" data-act="go" data-v="doctors" style="font-size:15px;padding:6px 12px">‹</button><div><h1>${d.name||'—'}</h1><div class="sub">${d.spec||''} · ${d.area||''}${d.place?' · '+d.place:''}</div></div></div></div>`+recBody(d);
+  const vs=docVisits(d).slice().sort((a,b)=>(b.t||0)-(a.t||0));
+  const month=vs.filter(x=>new Date(x.t).getMonth()===now().getMonth()).length;
+  return `<div class="top"><button class="btn gh sm" style="width:auto;padding:0 14px;margin:0 0 14px" data-act="go" data-v="doctors">‹ رجوع</button>
+  <div class="kick">${[d.spec,d.area].filter(Boolean).join(' · ')}</div><h1>${d.name||'—'}</h1>
+  <div class="sub">${d.place||''}</div></div>
+  <div class="card"><h2>الزيارات</h2><div class="line"><span class="k">إجمالي الزيارات</span><span class="v">${vs.length}</span></div>
+  <div class="line"><span class="k">آخر زيارة</span><span class="v">${vs.length?ago(vs[0].t):'—'}</span></div>
+  <div class="line"><span class="k">الشهر ده</span><span class="v">${month}</span></div>
+  <div class="line"><span class="k">المواعيد</span><span class="v">${d.from||'—'} — ${d.to||'—'}</span></div></div>
+  ${d.desc?`<div class="note">${d.desc}</div>`:''}
+  <div class="seg" style="margin-top:14px"><button data-act="call" data-tel="${d.phone||''}">☎ اتصال</button><button data-act="map" data-q="${encodeURIComponent((d.place||'')+' '+(d.area||''))}">◎ خريطة</button></div>
+  <button class="btn" data-act="visit" data-id="${d.id}">+ سجل زيارة</button>
+  <div class="card"><h2>سجل الزيارات (${vs.length})</h2>
+  ${vs.slice(0,15).map(v=>`<div class="line"><span class="k">${v.n||'زيارة'}</span><span class="v" style="font-size:12px;color:#8A9099">${dstr(v.t)}</span></div>`).join('')||'<div class="note">مفيش زيارات لسه</div>'}</div>`;
 }
 
 /* ---------- sales ---------- */
 function vSales(){
-  const q=salesTotal(), tgt=Number(S.sales.target||0), pct=tgt?Math.min(100,q/tgt*100):0;
-  const dl=deals().slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-  return `<div class="hd"><div><h1>المبيعات</h1><div class="sub">${qKey()} · عمولة ${S.sales.commission||0}%</div></div><div class="pill">${dl.length} صفقة</div></div>
-  <div class="card glass"><div class="sub">إجمالي الربع</div><div class="big">${fmt(q)}</div><div class="sub">من هدف ${fmt(tgt)} · ${pct.toFixed(1)}%</div><div class="bar"><i style="width:${Math.max(pct,1.2)}%"></i></div></div>
-  <div class="grid3"><div><b>${fmt(tgt-q>0?tgt-q:0)}</b><span>باقي للهدف</span></div><div><b>${fmt(q*(S.sales.commission||0)/100)}</b><span>العمولة</span></div><div><b>${dl.length}</b><span>صفقات</span></div></div>
-  <div class="card"><label>صفقة جديدة</label><input id="dc" placeholder="العميل"><input id="dp" placeholder="المنتج"><input id="da" placeholder="المبلغ" inputmode="decimal">
-  <button class="cta" data-act="adddeal">أضف صفقة</button></div>
-  <div class="sh" style="margin-top:12px"><b>الصفقات</b><span>${dl.length}</span></div>
-  ${dl.slice(0,20).map(a=>`<div class="row"><div><div class="nm">${a.client||'—'}</div><div class="mt">${a.product||''} · ${a.date||''} · ${a.status||''}</div></div><div class="vv">${fmt(a.amount)}</div></div>`).join('')||'<div class="empty">مفيش صفقات</div>'}`;
+  const q=salesTotal(), tgt=Number(S.sales.target||0), pct=tgt?Math.min(100,q/tgt*100):0, dl=deals();
+  return `<div class="top"><div class="kick">تبويب المبيعات · ${qKey()}</div><h1>مبيعات الربع</h1><div class="sub">عمولة ${S.sales.commission||0}% · ${dl.length} صفقة</div></div>
+  <div class="card"><h2>الإجمالي</h2><div class="big"><em>${fmt(q)}</em></div>
+  <div class="bar"><i style="width:${Math.max(pct,1.5)}%"></i></div>
+  <div class="line" style="margin-top:10px"><span class="k">هدف الربع</span><span class="v">${fmt(tgt)}</span></div>
+  <div class="line"><span class="k">الوصول للهدف</span><span class="v">${pct.toFixed(1)}%</span></div>
+  <div class="line"><span class="k">الباقي للهدف</span><span class="v">${fmt(Math.max(tgt-q,0))}</span></div>
+  <div class="line"><span class="k">عمولة ${S.sales.commission||0}% من المبيعات</span><span class="v good">${fmt(q*(S.sales.commission||0)/100)}</span></div></div>
+  <div class="card"><h2>صفقة جديدة</h2><input class="field" id="dc" placeholder="العميل"><input class="field" id="dp" placeholder="المنتج"><input class="field" id="da" placeholder="المبلغ" inputmode="decimal">
+  <button class="btn" data-act="adddeal">أضف الصفقة</button></div>
+  <div class="card"><h2>الصفقات (${dl.length})</h2>
+  ${dl.slice().sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))).map(x=>`<div class="line"><span class="k">${x.client||'—'}<br><span style="font-size:10.5px;color:#5E646C">${x.product||''} · ${x.date||''}</span></span><span class="v">${fmt(x.amount)}</span></div>`).join('')||'<div class="note">مفيش صفقات</div>'}</div>`;
 }
 
 /* ---------- budget ---------- */
 function vBudget(){
-  const c=cur(S)||{}, hist=(S.budget.hist||[]);
-  const ex=(c.ex||[]).slice().reverse(), inc=(c.ic||[]);
-  return `<div class="hd"><div><h1>المصروفات</h1><div class="sub">${c.key||MON[now().getMonth()]+' '+now().getFullYear()}</div></div><div class="pill g">احتياطي ${fmt(S.budget.reserve)}</div></div>
-  <div class="card glass"><div class="sub">المتبقي من الشهر</div><div class="big">${fmt(c.left)}</div><div class="sub">بدأت ${fmt(c.start)} · صرفت ${fmt(c.spent)} · دخل ${fmt(c.inc)}</div><div class="bar"><i style="width:${c.start?Math.min(100,(c.spent||0)/c.start*100):0}%"></i></div></div>
-  <div class="grid3"><div><b>${fmt(c.spent)}</b><span>مصروف</span></div><div><b>${fmt(c.inc)}</b><span>دخل</span></div><div><b>${fmt(S.settings.safe)}</b><span>يومي آمن</span></div></div>
-  <div class="card"><label>مصروف جديد</label><input id="ea" placeholder="المبلغ" inputmode="decimal"><input id="en" placeholder="الوصف (مواصلات، قهوة…)">
-  <button class="cta" data-act="addexp">سجل مصروف</button></div>
-  <div class="sh" style="margin-top:12px"><b>آخر المصروفات</b><span>${(c.ex||[]).length}</span></div>
-  ${ex.slice(0,14).map(e=>`<div class="row"><div><div class="nm">${e.note||e.cat||'—'}</div><div class="mt">${e.date||''} · ${e.cat||''}</div></div><div class="vv">${fmt(e.amt)}</div></div>`).join('')||'<div class="empty">مفيش مصروفات</div>'}
-  <div class="sh" style="margin-top:14px"><b>شهور مقفولة</b><span>${hist.length}</span></div>
-  ${hist.slice().reverse().map(h=>`<div class="row"><div><div class="nm">${h.key}</div><div class="mt">دخل ${fmt(h.inc)} · بداية ${fmt(h.start)}</div></div><div class="vv">${fmt(h.spent)}</div></div>`).join('')||'<div class="empty">مفيش شهور مقفولة</div>'}`;
+  const c=cur(S)||{}, hist=(S.budget.hist||[]), ex=(c.ex||[]).slice().reverse();
+  return `<div class="top"><div class="kick">تبويب المصروفات · ${monthName(c.key)}</div><h1>المصروفات</h1><div class="sub">${(c.ex||[]).length} مصروف · ${(c.ic||[]).length} دخل</div></div>
+  <div class="card"><h2>المتبقي في الشهر</h2><div class="big"><em>${fmt(c.left)}</em></div>
+  <div class="line" style="margin-top:10px"><span class="k">بدأت بـ</span><span class="v">${fmt(c.start)}</span></div>
+  <div class="line"><span class="k">صرفت</span><span class="v warn">${fmt(c.spent)}</span></div>
+  <div class="line"><span class="k">دخل</span><span class="v">${fmt(c.inc)}</span></div>
+  <div class="line"><span class="k">احتياطي</span><span class="v">${fmt(S.budget.reserve)}</span></div>
+  <div class="line"><span class="k">يومي آمن</span><span class="v">${fmt(S.settings.safe)}</span></div></div>
+  <div class="card"><h2>مصروف جديد</h2><input class="field" id="ea" placeholder="المبلغ" inputmode="decimal"><input class="field" id="en" placeholder="الوصف (مواصلات، قهوة…)">
+  <button class="btn" data-act="addexp">سجل المصروف</button></div>
+  <div class="card"><h2>آخر المصروفات (${(c.ex||[]).length})</h2>
+  ${ex.slice(0,15).map(e=>`<div class="line"><span class="k">${e.note||e.cat||'—'}<br><span style="font-size:10.5px;color:#5E646C">${e.date||''}</span></span><span class="v">${fmt(e.amt)}</span></div>`).join('')||'<div class="note">مفيش مصروفات</div>'}</div>
+  <div class="card"><h2>شهور مقفولة (${hist.length})</h2>
+  ${hist.slice().reverse().map(h=>`<div class="line"><span class="k">${monthName(h.key)}<br><span style="font-size:10.5px;color:#5E646C">دخل ${fmt(h.inc)} · بداية ${fmt(h.start)}</span></span><span class="v">${fmt(h.spent)}</span></div>`).join('')||'<div class="note">مفيش شهور مقفولة</div>'}</div>`;
 }
 
 /* ---------- more ---------- */
 function vMore(){
-  const byArea={},bySpec={};
-  S.docs.forEach(d=>{byArea[d.area||'—']=(byArea[d.area||'—']||0)+1;bySpec[d.spec||'—']=(bySpec[d.spec||'—']||0)+1;});
-  return `<div class="hd"><div><h1>المزيد</h1><div class="sub">MedRep Pro · نسخة 3</div></div></div>
-  <div class="card"><label>البيانات</label>
-    <div style="display:flex;gap:8px"><button class="cta" data-act="import" style="flex:1">استيراد JSON</button><button class="cta gh" data-act="export" style="flex:1">تصدير</button></div>
-    <input id="file" type="file" accept=".json,application/json" hidden>
-    <div class="note" style="margin-top:8px">${S.docs.length} طبيب · ${S.docs.reduce((s,d)=>s+docVisits(d).length,0)} زيارة · ${deals().length} صفقة · ${(S.budget.hist||[]).length} شهر مقفول</div>
-  </div>
-  <div class="card" style="margin-top:10px"><label>المزامنة السحابية</label>
-    <div class="note" style="margin-bottom:8px">${cloudTxt()}</div>
-    ${cloudUser()?`<button class="cta gh" data-act="cloudout" style="width:100%">تسجيل الخروج</button>`:`<button class="cta" data-act="cloudin" style="width:100%">تسجيل الدخول بجوجل</button>`}
-  </div>
-  <div class="card" style="margin-top:10px"><label>المناطق (${Object.keys(byArea).length})</label>
-    ${Object.entries(byArea).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(150,180,255,.08)"><span>${k}</span><b style="color:#c9ff5e">${v}</b></div>`).join('')}
-  </div>
-  <div class="card" style="margin-top:10px"><label>التخصصات (${Object.keys(bySpec).length})</label>
-    ${Object.entries(bySpec).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([k,v])=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(150,180,255,.08)"><span>${k}</span><b style="color:#7fe4ff">${v}</b></div>`).join('')}
-  </div>
-  <div class="card" style="margin-top:10px"><label>التطبيق</label>
-    <div class="note">النسخة الحالية 3 · التخزين محلي على الجهاز · يشتغل بدون نت بعد أول فتح</div>
-    <button class="cta gh" data-act="checkupd" style="margin-top:8px">تحقق من تحديث</button>
-  </div>`;
+  const byArea=countBy('area'),bySpec=countBy('spec'),today=todayDocs().length;
+  const visits=S.docs.reduce((n,d)=>n+docVisits(d).length,0);
+  return `<div class="top"><div class="kick">تبويب المزيد</div><h1>البيانات والإعدادات</h1><div class="sub">كل حاجة محفوظة على الجهاز</div></div>
+  <div class="card"><h2>الأرقام الحقيقية</h2>
+  <div class="line"><span class="k">أطباء عندهم عيادة النهاردة</span><span class="v good">${today}</span></div>
+  <div class="line"><span class="k">إجمالي الأطباء</span><span class="v">${S.docs.length}</span></div>
+  <div class="line"><span class="k">زيارات</span><span class="v">${visits}</span></div>
+  <div class="line"><span class="k">صفقات</span><span class="v">${deals().length}</span></div>
+  <div class="line"><span class="k">مناطق فيها عيادات النهاردة</span><span class="v">${Object.keys(byArea).length}</span></div>
+  <div class="line"><span class="k">تخصصات فيها عيادات النهاردة</span><span class="v">${Object.keys(bySpec).length}</span></div>
+  <div class="line"><span class="k">إجمالي المناطق في الملف</span><span class="v">${S.areas.length}</span></div>
+  <div class="line"><span class="k">إجمالي التخصصات في الملف</span><span class="v">${S.specs.length}</span></div></div>
+  <div class="card"><h2>استيراد وتصدير</h2>
+  <button class="btn" data-act="import">استيراد من ملف JSON</button>
+  <button class="btn gh" data-act="export">تصدير نسخة احتياطية</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <div class="note">استورد ملف التطبيق أول، وبعده ملف المصروفات.</div></div>
+  <div class="card"><h2>المزامنة السحابية</h2>
+  <div class="note" style="margin-bottom:6px">${cloudTxt()}</div>
+  ${cloudUser()?`<button class="btn gh" data-act="cloudout">تسجيل الخروج</button>`:`<button class="btn" data-act="cloudin">تسجيل الدخول بجوجل</button>`}</div>
+  <div class="card"><h2>المناطق النهاردة (${Object.keys(byArea).length})</h2>
+  <div class="note" style="margin:0 0 6px">الرقم ده عدد اللي عندهم عيادة النهاردة بس، واضغط عليه تشوفهم</div>
+  ${Object.entries(byArea).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<div class="line" data-act="area" data-k="${k}"><span class="k">${k}</span><span class="v good">${v}</span></div>`).join('')||'<div class="note">مفيش عيادات النهاردة</div>'}</div>
+  <div class="card"><h2>التخصصات النهاردة (${Object.keys(bySpec).length})</h2>
+  ${Object.entries(bySpec).sort((x,y)=>y[1]-x[1]).slice(0,12).map(([k,v])=>`<div class="line" data-act="spec" data-k="${k}"><span class="k">${k}</span><span class="v good">${v}</span></div>`).join('')}</div>
+  <div class="card"><h2>التطبيق</h2><div class="note">نسخة 4 · يشتغل بدون نت بعد أول فتح</div>
+  <button class="btn gh" data-act="checkupd">تحقق من تحديث</button></div>`;
+}
+
+/* ---------- visit sheet ---------- */
+let sheetDoc=null, sheetKind='عينة', lastAdd=null;
+function openVisitSheet(id){
+  const d=S.docs.find(x=>String(x.id)===String(id));
+  if(!d)return;
+  sheetDoc=d; sheetKind='عينة';
+  const el=$('#sheet');
+  el.innerHTML=`<div class="grab"></div><h2>${d.name||''}</h2>
+    <div class="sm">${[d.spec,d.area].filter(Boolean).join(' · ')}${d.from?' · النهاردة '+d.from+'—'+d.to:''}</div>
+    <div class="qc">${['عينة','متابعة','طلب','بدون'].map(k=>`<button class="${k===sheetKind?'on':''}" data-act="kind" data-k="${k}">${k}</button>`).join('')}</div>
+    <input class="field" id="vnote" placeholder="ملاحظة (اختياري)">
+    <button class="btn" data-act="savevisit">سجل الزيارة</button>
+    <div class="hint">ضغطتان فقط · وبعدها ترجع لنفس القائمة</div>`;
+  $('#sheetWrap').classList.add('on');
+}
+function closeSheet(){
+  const w=$('#sheetWrap'), sh=$('#sheet');
+  if(!w)return;
+  if(sh){ sh.style.transform='translateY(100%)'; }
+  setTimeout(()=>{ w.classList.remove('on'); if(sh)sh.style.transform=''; },170);
+  sheetDoc=null;
+}
+(function sheetDrag(){
+  let y0=0,t0=0,dy=0,drag=false;
+  const sh=()=>$('#sheet');
+  document.addEventListener('pointerdown',e=>{
+    const s=sh(); if(!s||!document.getElementById('sheetWrap').classList.contains('on'))return;
+    const r=s.getBoundingClientRect();
+    if(e.clientY>r.top+64)return;
+    drag=true;y0=e.clientY;t0=performance.now();dy=0;s.style.transition='none';
+  },{passive:true});
+  document.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    dy=Math.max(0,e.clientY-y0);
+    sh().style.transform='translateY('+dy+'px)';
+  },{passive:true});
+  const end=()=>{
+    if(!drag)return; drag=false;
+    const s=sh(); if(!s)return;
+    const v=dy/Math.max(1,performance.now()-t0);
+    s.style.transition='';
+    if(dy>110||v>0.6){ closeSheet(); } else { s.style.transform='translateY(0)'; }
+  };
+  document.addEventListener('pointerup',end,{passive:true});
+  document.addEventListener('pointercancel',end,{passive:true});
+})();
+function saveVisit(){
+  const d=sheetDoc; if(!d)return;
+  const note=(($('#vnote')||{}).value||'').trim();
+  const kind=sheetKind==='بدون'?'':sheetKind;
+  const entry={t:Date.now(),n:[kind,note].filter(Boolean).join(' · ')};
+  d.visits=docVisits(d).concat([entry]); d.metAt=entry.t; lastAdd={id:d.id,t:entry.t};
+  save(); closeSheet(); render();
+  toast('تم تسجيل زيارة '+(d.name||''),true);
 }
 
 /* ---------- bottom tabs ---------- */
@@ -305,18 +384,21 @@ document.addEventListener('click',e=>{
   const a=b.dataset.act;
   if(a==='go'){go(b.dataset.v);return;}
   if(a==='more'){cap+=80;render();return;}
-  if(a==='today'){fToday=true;cap=80;go('doctors');return;}
-  if(a==='all'){fToday=false;cap=80;go('doctors');return;}
-  if(a==='goToday'){fToday=true;go('doctors');return;}
-  if(a==='doc'){ if(view==='home')openSheet(b.dataset.id); else go('rec',b.dataset.id); return;}
+  if(a==='goAll'){fToday=false;cap=40;go('docs');return;}
+  if(a==='area'){fArea=b.dataset.k;fSpec='';fToday=true;cap=40;go('docs');return;}
+  if(a==='spec'){fSpec=b.dataset.k;fArea='';fToday=true;cap=40;go('docs');return;}
+  if(a==='today'){fToday=true;cap=40;render();return;}
+  if(a==='all'){fToday=false;cap=40;go('docs');return;}
+  if(a==='goToday'){fToday=true;cap=40;go('docs');return;}
+  if(a==='doc'){go('rec',b.dataset.id);return;}
+  if(a==='visit'){openVisitSheet(b.dataset.id);return;}
+  if(a==='kind'){sheetKind=b.dataset.k;document.querySelectorAll('#sheet .qc button').forEach(x=>x.classList.toggle('on',x.dataset.k===sheetKind));return;}
+  if(a==='savevisit'){saveVisit();return;}
+  if(a==='undo'){ if(lastAdd){const d=S.docs.find(x=>String(x.id)===String(lastAdd.id)); if(d){d.visits=docVisits(d).filter(v=>(v.t||0)!==lastAdd.t); save(); render();}} const t=$('#toast'); t.classList.remove('on'); return;}
   if(a==='closeSheet'){closeSheet();return;}
   if(a==='call'){const t=b.dataset.tel; if(t)location.href='tel:'+t; else toast('مفيش رقم مسجل'); return;}
   if(a==='map'){location.href='https://maps.google.com/?q='+b.dataset.q; return;}
-  if(a==='addvisit'){
-    const d=S.docs.find(x=>String(x.id)===String(b.dataset.id)); if(!d)return;
-    const n=($('#vn')||{}).value||'';
-    d.visits=docVisits(d).concat([{t:Date.now(),n:n.trim()}]); d.metAt=Date.now(); save(); toast('تم تسجيل الزيارة'); if(sheetId)openSheet(sheetId); else render(); return;
-  }
+
   if(a==='adddeal'){
     const c=($('#dc')||{}).value||'', p=($('#dp')||{}).value||'', amt=Number(($('#da')||{}).value||0);
     if(!amt){toast('اكتب المبلغ');return;}
@@ -414,13 +496,50 @@ function cloudPush(now){
   },now?0:1500);
 }
 window.__cloudPush=()=>cloudPush(false);
+const AUTH_ERR={
+  'auth/unauthorized-domain':'الدومين مش مصرح بيه في Firebase، ضيفه في Authorized domains',
+  'auth/operation-not-allowed':'تسجيل جوجل مش مفعّل في Firebase',
+  'auth/popup-blocked':'المتصفح منع النافذة، بنحول لتسجيل الدخول المباشر',
+  'auth/popup-closed-by-user':'اتقفلت نافذة جوجل قبل ما تكمل',
+  'auth/cancelled-popup-request':'اتلغى طلب الدخول، جرب تاني',
+  'auth/network-request-failed':'النت قطع، جرب تاني',
+  'auth/invalid-api-key':'مفتاح المشروع غلط',
+  'auth/web-storage-unsupported':'المتصفح مانع التخزين اللي الدخول محتاجه',
+  'auth/account-exists-with-different-credential':'الإيميل ده مسجل بطريقة دخول تانية'
+};
+const authMobile=()=>/Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent||'');
+const authStandalone=()=>{ try{ return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true; }catch(e){ return false; } };
+const authUseRedirect=()=>authMobile()||authStandalone();
+const authCode=e=>String((e&&e.code)||'');
+function authFail(e){
+  const code=authCode(e);
+  try{ console.error('[auth]',code,(e&&e.message)||''); }catch(_){}
+  toast('تعذر الدخول: '+(AUTH_ERR[code]||code||(e&&e.message)||'خطأ غير معروف'));
+}
+window.__authPlan=()=>({redirect:authUseRedirect(),mobile:authMobile(),standalone:authStandalone(),firebase:typeof firebase!=='undefined'});
 async function cloudIn(){
   if(!C.ok){toast('السحابة مش متاحة دلوقتي');return;}
+  if(C.busy)return;
+  C.busy=true;
   const p=new firebase.auth.GoogleAuthProvider();
-  try{ await C.auth.signInWithPopup(p); }
-  catch(e){
-    if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){ C.auth.signInWithRedirect(p); }
-    else if(!e||e.code!=='auth/popup-closed-by-user'){ toast('تعذر تسجيل الدخول'); }
+  const redirect=authUseRedirect();
+  window.__auth={mode:redirect?'redirect':'popup',persistence:'local'};
+  try{
+    await C.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    if(redirect){
+      if(authStandalone())toast('هيفتح المتصفح تسجل منه، وبعدها ارجع للتطبيق');
+      await C.auth.signInWithRedirect(p);
+      return;
+    }
+    await C.auth.signInWithPopup(p);
+    C.busy=false;
+  }catch(e){
+    if(authCode(e)==='auth/popup-blocked'||authCode(e)==='auth/operation-not-supported-in-this-environment'){
+      try{ window.__auth={mode:'redirect-fallback',persistence:'local'}; await C.auth.signInWithRedirect(p); return; }
+      catch(e2){ C.busy=false; authFail(e2); return; }
+    }
+    C.busy=false;
+    authFail(e);
   }
 }
 document.addEventListener('click',e=>{
@@ -433,8 +552,9 @@ document.addEventListener('click',e=>{
   try{
     firebase.initializeApp(FB_CFG);
     C.auth=firebase.auth(); C.db=firebase.firestore(); C.ok=true;
-    C.auth.getRedirectResult().catch(()=>{});
-    C.auth.onAuthStateChanged(u=>{ C.user=u; if(u)cloudStart(u); else cloudStop(); refreshMore(); });
+    C.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+    C.auth.getRedirectResult().then(r=>{ if(r&&r.user){ C.user=r.user; toast('تم تسجيل الدخول'); } }).catch(e=>{ authFail(e); });
+    C.auth.onAuthStateChanged(u=>{ C.busy=false; C.user=u; if(u)cloudStart(u); else cloudStop(); refreshMore(); });
   }catch(e){}
 })();
 
