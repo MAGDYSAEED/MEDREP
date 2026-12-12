@@ -864,6 +864,97 @@ body{background:var(--bg)!important;background-image:none!important;font-size:15
   mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 64px),transparent 100%);
 }
 .dInp{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.6px}
+/* fix6 — theme pass + medical cues */
+[data-theme="light"]{
+  --bg:#F4F5F1; --surface:#FFFFFF; --surface-2:#F2F3ED; --surface-3:#E6E8E0;
+  --ink:#0B0C0E; --ink-2:#33383E; --mut:#5B6169;
+  --line:#DFE1D8; --line-2:#EBEDE4;
+  --brand:#D9FF57; --brand-2:#C6EC3F; --brand-ink:#0B0C0E; --brand-txt:#4A6800;
+  --med:#0B7A70; --med-soft:rgba(11,122,112,.10); --med-line:rgba(11,122,112,.24);
+  --brand-soft:rgba(74,104,0,.10); --brand-line:rgba(74,104,0,.22);
+  --gold:#7A5A0E; --gold-soft:rgba(122,90,14,.12);
+  --danger:#AE2A21; --danger-soft:rgba(174,42,33,.10);
+  --ok:#0B6B44; --ok-soft:rgba(11,107,68,.12);
+  --info:#2A4A9E; --info-soft:rgba(42,74,158,.10);
+  --sh-1:0 1px 2px rgba(16,18,22,.05);
+  --sh-2:0 -20px 48px -28px rgba(16,18,22,.38);
+  --sh-in:none;
+}
+[data-theme="light"] .topbar:after{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'><path d='M0 15h34l4-8 5 14 5-10 6 4h30l5-9 6 16 5-8h31l4-6 5 11 5-6h55' fill='none' stroke='%230B7A70' stroke-opacity='0.20' stroke-width='1.4'/></svg>");
+}
+[data-theme="light"] .sheet{background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--sh-2)}
+[data-theme="light"] .sheet-foot{background:var(--surface);border-top:1px solid var(--line-2)}
+[data-theme="light"] .sheet-head .x{background:var(--surface-2);color:var(--ink-2)}
+[data-theme="light"] .sheet-wrap{background:rgba(18,20,24,.34)}
+[data-theme="light"] .modal-wrap{background:rgba(18,20,24,.34)}
+[data-theme="light"] .modal{box-shadow:0 24px 60px -30px rgba(16,18,22,.40)}
+[data-theme="light"] .toast{background:#FFFFFF;border:1px solid var(--line);color:var(--ink);box-shadow:0 14px 34px -20px rgba(16,18,22,.45)}
+[data-theme="light"] .toast button{color:var(--brand-txt)}
+[data-theme="light"] .kpi{background:var(--surface-2);border-color:var(--line)}
+[data-theme="light"] .ag{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+[data-theme="light"] .ag.pri{background:var(--brand-soft);border-color:var(--brand-line);color:var(--brand-txt)}
+[data-theme="light"] .doc.st-on{background:#F4FAEC;border-color:var(--med-line)}
+[data-theme="light"] .p-col i{background:rgba(74,104,0,.18)}
+[data-theme="light"] .p-col.cur i{background:var(--brand)}
+[data-theme="light"] .hero-ecg path{stroke:var(--med)}
+
+/* medical cues: section icons, empty marks, live dot, watermark */
+.sec-ico{width:15px;height:15px;color:var(--med);vertical-align:-2px;margin-inline-end:5px;stroke-width:1.8}
+.med-empty{display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 10px;text-align:center;color:var(--mut)}
+.med-empty svg{width:26px;height:26px;color:var(--med);opacity:.55;stroke-width:1.6}
+.med-empty span{font-size:12.5px}
+.p-empty{position:relative}
+.p-empty:before{
+  content:"";display:block;width:30px;height:30px;margin:2px auto 10px;opacity:.5;
+  background:center/contain no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B7A70' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3.5v5.2a4 4 0 0 0 8 0V3.5'/><path d='M9 12.7v2.6a4.4 4.4 0 0 0 8.8 0v-2.2'/><circle cx='17.8' cy='10.6' r='2.2'/></svg>");
+}
+[data-theme="dark"] .p-empty:before{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FE0D0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3.5v5.2a4 4 0 0 0 8 0V3.5'/><path d='M9 12.7v2.6a4.4 4.4 0 0 0 8.8 0v-2.2'/><circle cx='17.8' cy='10.6' r='2.2'/></svg>");
+}
+@keyframes medPulse{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}
+  55%{box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 0%,transparent)}
+}
+.chip-status.on i{animation:medPulse 2.8s ease-out infinite}
+@keyframes nowPulse{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--med) 42%,transparent)}
+  55%{box-shadow:0 0 0 6px color-mix(in srgb,var(--med) 0%,transparent)}
+}
+.nowline .dot,.p-live i{animation:nowPulse 2.8s ease-out infinite}
+.p-wm{stroke:var(--med);fill:none;stroke-width:1.2;position:absolute;inset-inline-end:-10px;top:-16px;width:104px;height:104px;opacity:.05;pointer-events:none;z-index:-1}
+[data-theme="light"] .p-wm{opacity:.07}
+/* fix6b */
+.sec-t{display:inline-flex;align-items:center;gap:6px;min-width:0}
+[data-theme="light"] .ag .ic{color:var(--ink-2)}
+[data-theme="light"] .ag.pri .ic{color:var(--brand-txt)}
+[data-theme="light"] .dhead .av{background:var(--med-soft);border-color:var(--med-line);color:var(--med)}
+.dhead .av{background:var(--med-soft);border-color:var(--med-line);color:var(--med)}
+/* fix6c */
+.dhead .av{background:var(--med-soft)!important;border:1px solid var(--med-line)!important;color:var(--med)!important}
+[data-theme="light"] .b-now{background:var(--med-soft)!important;color:#0A6A62!important;border:1px solid var(--med-line)!important}
+[data-theme="light"] .nowline{background:var(--med-soft);border:1px solid var(--med-line)}
+[data-theme="light"] .nowline .t b{color:#0A6A62}
+/* fix6d */
+[data-theme="light"]{--line:#D6D9CC;--line-2:#E6E8DE}
+[data-theme="light"] .inp{background:#FFFFFF;border-color:#D6D9CC}
+[data-theme="light"] .p-card,[data-theme="light"] .card{border-color:#DFE1D6}
+/* fix7 */
+.topbar:after{
+  left:58px;
+  -webkit-mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to left,#000 0,#000 calc(100% - 26px),transparent 100%);
+}
+.p-act .bub .ic{stroke-width:2.05}
+[data-theme="light"] .p-act .bub{background:rgba(74,104,0,.13);color:#2E4000}
+[data-theme="light"] .p-act .bub .ic{color:#2E4000}
+[data-theme="light"] .p-act{color:var(--ink-2)}
+/* fix8 — light chart bars */
+[data-theme="light"] .p-col i{background:rgba(46,64,0,.38)}
+[data-theme="light"] .p-col.cur i{background:#2E4000}
+[data-theme="light"] .p-col b{color:#2E4000;font-weight:800}
+[data-theme="light"] .p-col.cur b{color:#1F2C00}
+[data-theme="light"] .p-col span{color:#5B6169}
 </style>
 </head>
 <body>
@@ -2236,7 +2327,7 @@ function openDocDetail(id) {
     return '<div class="vitem"><span class="dot"></span><div style="flex:1;min-width:0">' +
       '<div class="when">' + fmtDay(dateKey(new Date(v.t))) + ' · ' + t12(pad(new Date(v.t).getHours()) + ':' + pad(new Date(v.t).getMinutes())) + '</div>' +
       (v.n ? '<div>' + esc(v.n) + '</div>' : '') + '</div></div>';
-  }).join('') || '<div class="muted" style="font-size:12.5px;padding:6px 0">لسه مفيش زيارات مسجلة</div>';
+  }).join('') || medEmpty('pulse', 'لسه مفيش زيارات مسجلة');
 
   var html = sheetHead('ملف الدكتور') + '<div class="sheet-body">' +
     '<div class="dhead"><span class="av">' + icon(specIcon(d.spec), 's') + '</span>' +
@@ -2265,14 +2356,14 @@ function openDocDetail(id) {
     (d.note ? '<div class="irow">' + icon('note') + '<span class="k">ملاحظات</span><span class="v">' + esc(d.note) + '</span></div>' : '') +
     '</div>' +
 
-    '<div class="sec-head" style="margin:16px 0 6px"><h2 style="font-size:14px">المواعيد</h2></div>' +
+    '<div class="sec-head" style="margin:16px 0 6px"><h2 style="font-size:14px"><span class="sec-t">' + icon('cal', 's') + ' المواعيد</span></h2></div>' +
     (schedRows.length ? '<div class="schlist">' + schedRows.map(function (x) {
       var isToday = x.d === now.getDay();
       return '<div class="schline' + (isToday ? ' today' : '') + '"><span class="d">' + DAYS[x.d] + (isToday ? ' (النهارده)' : '') + '</span>' +
         '<span class="h">' + x.r.map(function (p) { return rng(p[0], p[1]); }).join(' · ') + '</span></div>';
-    }).join('') + '</div>' : '<div class="muted" style="font-size:12.5px">مفيش مواعيد مسجلة</div>') +
+    }).join('') + '</div>' : medEmpty('cal', 'مفيش مواعيد مسجلة')) +
 
-    '<div class="sec-head" style="margin:18px 0 6px"><h2 style="font-size:14px">سجل الزيارات</h2>' +
+    '<div class="sec-head" style="margin:18px 0 6px"><h2 style="font-size:14px"><span class="sec-t">' + icon('clock', 's') + ' سجل الزيارات</span></h2>' +
     '<button class="link" data-act="visit" data-id="' + d.id + '">+ سجّل زيارة</button></div>' +
     '<div class="vh">' + visitsHtml + '</div>' +
     '</div>' +
@@ -3173,7 +3264,7 @@ function init() {
     if (/قلب|اوعية|أوعية/.test(x)) return 'heart';
     if (/اطفال|أطفال|حضانة|مبتسرين/.test(x)) return 'child';
     if (/انف|أنف|اذن|أذن|سمعيات/.test(x)) return 'ear';
-    if (/باطن|سكر|روماتيزم|مناعه/.test(x)) return 'stomach';
+    if (/باطن|سكر|روماتيزم|مناعه/.test(x)) return 'steth';
     if (/صدر/.test(x)) return 'lungs';
     if (/اشعة|أشعة|سونار|ايكو/.test(x)) return 'waves';
     if (/جراح|عمليات|تخدير|ألم|الم/.test(x)) return 'scalpel';
@@ -3184,7 +3275,7 @@ function init() {
     if (/صيدل/.test(x)) return 'pill';
     if (/تمريض/.test(x)) return 'syringe';
     if (/ادار|إدار|مدير|مشتريات|مخازن|علاقات|صيانة|ورشة|مركز طبي|تمريض/.test(x)) return 'case';
-    return 'steth';
+    return 'pulse';
   }
   /* initials: drop honorifics like أ.د. / د. / أ. */
   function pInitials(name){
@@ -3630,7 +3721,7 @@ function init() {
     var bak = +localStorage.getItem(KBAK + '-t') || 0;
     var th = DB.settings.theme || 'auto';
     var qk = quarterKey(new Date()), t = targetOf(qk);
-    var h = pHead('الإعدادات', 'المزيد', APP_VERSION ? 'الإصدار ' + APP_VERSION : '');
+    var h = '<div style="position:relative">' + '<svg class="p-wm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pulse"/></svg>' + pHead('الإعدادات', 'المزيد', APP_VERSION ? 'الإصدار ' + APP_VERSION : '') + '</div>';
 
     h += '<div class="p-card p-profile"><span class="p-av">' + icon('steth','s') + '</span>' +
       '<span class="p-pt"><b>مستخدم MedRep Pro</b>' +
@@ -3701,7 +3792,7 @@ function specIcon(spec){
   if (/قلب|اوعية|أوعية/.test(x)) return 'heart';
   if (/اطفال|أطفال|حضانة|مبتسرين/.test(x)) return 'child';
   if (/انف|أنف|اذن|أذن|سمعيات/.test(x)) return 'ear';
-  if (/باطن|سكر|روماتيزم|مناعه/.test(x)) return 'stomach';
+  if (/باطن|سكر|روماتيزم|مناعه/.test(x)) return 'steth';
   if (/صدر/.test(x)) return 'lungs';
   if (/اشعة|أشعة|سونار|ايكو/.test(x)) return 'waves';
   if (/جراح|عمليات|تخدير|ألم|الم/.test(x)) return 'scalpel';
@@ -3712,7 +3803,7 @@ function specIcon(spec){
   if (/صيدل/.test(x)) return 'pill';
   if (/تمريض/.test(x)) return 'syringe';
   if (/ادار|إدار|مدير|مشتريات|مخازن|علاقات|صيانة|ورشة|مركز طبي/.test(x)) return 'case';
-  return 'steth';
+  return 'pulse';
 }
 function dText(iso){
   var m = String(iso || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
@@ -3740,6 +3831,10 @@ document.addEventListener('input', function (e) {
   if (v.length > 4) o += '/' + v.slice(4, 8);
   if (t.value !== o) t.value = o;
 }, true);
+/* fix6 helpers */
+function medEmpty(sym, text){
+  return '<div class="med-empty">' + icon(sym, 's') + '<span>' + esc(text) + '</span></div>';
+}
 window.__mr = {
   get db() { return DB; },
   save: save, refresh: refresh, switchTab: switchTab,
